@@ -225,6 +225,116 @@
     }
     .gl-dl-btn:hover { filter: brightness(1.06); }
 
+    /* 顶栏右侧「官方交流群」悬停/点击二维码卡片（置于 <nav> 外，不占必应子链坑位） */
+    .comm-wrap { position: relative; display: inline-flex; align-items: center; }
+    .comm-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #e5e7eb;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #2b3040;
+      background: #141720;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .comm-trigger:hover {
+      border-color: #f5c438;
+      color: #f5c438;
+    }
+    .comm-popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 316px;
+      background: #161924;
+      border: 1px solid rgba(245, 196, 56, 0.65);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      color: #f3f4f6;
+    }
+    .comm-wrap:hover .comm-popover,
+    .comm-wrap.open .comm-popover { display: block; }
+    /* 悬停桥接层，防止鼠标移向弹窗时断开 */
+    .comm-popover::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 0;
+      right: 0;
+      height: 12px;
+    }
+    .qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+    .qr-card {
+      background: #0e1017;
+      border: 1px solid #262b3a;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .qr-mock {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 6px;
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, #fff 50%, transparent 50%),
+        linear-gradient(#fff 50%, transparent 50%);
+      background-color: #ffffff;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #141414;
+      font-size: 11px;
+      font-weight: 800;
+      border: 3px solid #f5c438;
+    }
+
+    /* 右下角常驻悬浮「官方交流群」挂件（解决长文章滚屏后找不到进群入口） */
+    .float-comm {
+      position: sticky;
+      bottom: 18px;
+      float: right;
+      margin-right: 18px;
+      margin-bottom: 12px;
+      z-index: 50;
+    }
+    .float-btn {
+      background: linear-gradient(135deg, #1b1f2e 0%, #262c40 100%);
+      border: 1px solid #f5c438;
+      color: #ffd04b;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .float-btn:hover { background: #f5c438; color: #141414; }
+    .float-card {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 316px;
+      background: #161924;
+      border: 1px solid #f5c438;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
+    }
+    .float-comm.open .float-card { display: block; }
+
     /* 页面通用布局 */
     .container { max-width: 1040px; margin: 0 auto; padding: 32px 24px; }
     .hero-bg {
@@ -604,19 +714,62 @@
           <div class="gl-actions">
             <span style="cursor:pointer;">登录</span>
             <button class="gl-dl-btn" onclick="navTo('download')">下载</button>
-            <span style="cursor:pointer;">社群</span>
+            <div class="comm-wrap" id="top-comm" onclick="this.classList.toggle('open')">
+              <button type="button" class="comm-trigger">💬 官方交流群</button>
+              <div class="comm-popover" onclick="event.stopPropagation()">
+                <div style="font-size:14px; font-weight:800; color:#f5c438;">加入给梨官方交流群 & 公众号</div>
+                <div style="font-size:11.5px; color:#9aa1b2; margin-top:3px;">开黑联机找队友 · 报错1对1排障 · 掉落福利口令</div>
+                <div class="qr-grid">
+                  <div class="qr-card">
+                    <div class="qr-mock">官方交流群<br/>二维码位</div>
+                    <div style="font-size:12px; font-weight:700; color:#fff;">官方玩家交流群</div>
+                    <div style="font-size:11px; color:#9aa1b2;">扫码进群找队友</div>
+                  </div>
+                  <div class="qr-card">
+                    <div class="qr-mock">微信公众号<br/>二维码位</div>
+                    <div style="font-size:12px; font-weight:700; color:#fff;">官方微信公众号</div>
+                    <div style="font-size:11px; color:#9aa1b2;">关注领最新资讯</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </header>
 
       <div class="container" style="padding-top:10px; padding-bottom:0;">
         <div class="dev-note">
-          <strong>🛠️ 产研对接批注（顶部导航栏）：</strong>现网 Logo 与右侧登录/下载之间有约 600px 留白，正好放入这 6 个一级 <code>&lt;nav&gt;&lt;a href="..."&gt;</code> 真实链接（不要写成无 href 的 JS 按钮）。上线收录后，必应会自动提取这几个一级频道生成大面积站点子链（Sitelinks）。
+          <strong>🛠️ 产研对接批注（顶部导航栏 + 官方交流群位置）：</strong>① 中间 6 个频道包在 <code>&lt;nav&gt;&lt;a href="..."&gt;</code> 内供必应抓取生成 5 行大面积站点子链；② 右侧「💬 官方交流群」放在 <code>&lt;nav&gt;</code> 标签之外（鼠标悬停或点击弹出群与公众号二维码，不抢占必应子链名额），并在页面右下角同步设置常驻悬浮入口承接长文章阅读用户。
         </div>
       </div>
 
       <!-- 动态主体容器 -->
       <main id="page-container"></main>
+
+      <!-- 右下角常驻悬浮「官方交流群」挂件 -->
+      <div class="float-comm" id="float-comm">
+        <div class="float-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:14px; font-weight:800; color:#f5c438;">💬 给梨官方交流群 & 公众号</span>
+            <span onclick="document.getElementById('float-comm').classList.remove('open')" style="cursor:pointer; color:#9aa1b2; font-size:16px;">×</span>
+          </div>
+          <div style="font-size:11.5px; color:#9aa1b2; margin-top:3px;">看教程遇到报错或想找 MC/帕鲁联机队友？扫码秒进群！</div>
+          <div class="qr-grid">
+            <div class="qr-card">
+              <div class="qr-mock">官方交流群<br/>二维码位</div>
+              <div style="font-size:12px; font-weight:700; color:#fff;">官方玩家交流群</div>
+            </div>
+            <div class="qr-card">
+              <div class="qr-mock">微信公众号<br/>二维码位</div>
+              <div style="font-size:12px; font-weight:700; color:#fff;">官方微信公众号</div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="float-btn" onclick="document.getElementById('float-comm').classList.toggle('open')">
+          💬 官方交流群 · 扫码进群
+        </button>
+      </div>
+      <div style="clear:both;"></div>
 
       <!-- 页脚 -->
       <footer class="gl-footer">
