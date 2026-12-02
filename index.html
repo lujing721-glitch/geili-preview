@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>给梨加速器官网 (www.geilijiasu.com) — SEO改版与6大导航上线交互原型</title>
+  <style>
+    /* ==========================================================================
+       100% 离线自包含样式表（无任何外网 CDN 依赖，国内网络双击即开，秒级加载）
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eef1f6;
+      color: #1f2329;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+
+    /* 顶部产研演示控制台 */
+    .ctrl-bar {
+      background: #ffffff;
+      border: 1px solid #dcdfe6;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-label { font-size: 13px; font-weight: 700; color: #303133; }
+    .ctrl-sub { font-size: 12px; color: #606266; }
+
+    .btn-tab {
+      border: 1px solid #d0d5dd;
+      background: #f4f6f9;
+      color: #344054;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-tab:hover { background: #e8ecf2; }
+    .btn-tab.active {
+      background: #f5c438;
+      border-color: #d9a514;
+      color: #141414;
+      font-weight: 700;
+    }
+    .btn-ch {
+      border: 1px solid #d0d5dd;
+      background: #ffffff;
+      color: #475467;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-ch.active {
+      background: #181b24;
+      border-color: #181b24;
+      color: #f5c438;
+      font-weight: 700;
+    }
+    .btn-note-toggle {
+      border: 1px dashed #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-note-toggle.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-style: solid;
+    }
+
+    /* 产研批注气泡 */
+    .dev-note {
+      display: none;
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px dashed #60a5fa;
+      color: #bfdbfe;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    body.show-notes .dev-note { display: block; }
+
+    /* 浏览器仿真外壳 */
+    .browser-shell {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #262936;
+      background: #0b0c10;
+      color: #f3f4f6;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+    }
+    .browser-bar {
+      background: #161821;
+      border-bottom: 1px solid #262a38;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .url-box {
+      flex: 1;
+      background: #0b0d13;
+      border: 1px solid #2e3344;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .url-lock { color: #34d399; }
+    .url-path { color: #fcd34d; }
+    .ch-pill {
+      background: #25293a;
+      color: #ffd04b;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+
+    /* ★ 1:1 复刻官网黑色顶部导航栏 ★ */
+    .gl-header {
+      background: #000000;
+      border-bottom: 1px solid #1e212b;
+    }
+    .gl-header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .gl-logo { height: 34px; width: auto; display: block; cursor: pointer; }
+    .gl-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .gl-nav-item {
+      position: relative;
+      padding: 17px 2px 15px;
+      font-size: 14px;
+      color: #d8dce6;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s;
+    }
+    .gl-nav-item:hover { color: #ffffff; }
+    .gl-nav-item.active {
+      color: #f5c438;
+      font-weight: 700;
+      border-bottom-color: #f5c438;
+    }
+    .badge-free {
+      background: #1db954;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      line-height: 1.2;
+    }
+    .badge-vip {
+      background: #eb4d3d;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      line-height: 1.2;
+    }
+    .gl-actions { display: flex; align-items: center; gap: 18px; font-size: 13px; color: #9a9ea6; }
+    .gl-dl-btn {
+      background: #f5c438;
+      color: #141414;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 2px;
+      cursor: pointer;
+      border: none;
+      font-size: 13px;
+    }
+    .gl-dl-btn:hover { filter: brightness(1.06); }
+
+    /* 页面通用布局 */
+    .container { max-width: 1040px; margin: 0 auto; padding: 32px 24px; }
+    .hero-bg {
+      background: radial-gradient(circle at 75% 20%, rgba(245, 196, 56, 0.16), transparent 55%), linear-gradient(180deg, #0d0f15 0%, #11141d 100%);
+      border-bottom: 1px solid #1d212d;
+    }
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(245, 196, 56, 0.14);
+      color: #f5c438;
+      border: 1px solid rgba(245, 196, 56, 0.38);
+    }
+    .hero-h1 {
+      font-size: 38px;
+      font-weight: 900;
+      margin: 14px 0 10px;
+      line-height: 1.22;
+      color: #ffffff;
+    }
+    .hero-sub { color: #c8cdd8; font-size: 15px; max-width: 680px; margin: 0 0 22px; line-height: 1.7; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 540px; gap: 12px; margin-bottom: 24px; }
+    .stat-card {
+      background: #161924;
+      border: 1px solid #282d3e;
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 24px; font-weight: 900; color: #f5c438; }
+    .stat-txt { font-size: 12px; color: #cbd0dc; margin-top: 2px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-gold {
+      background: #f5c438;
+      color: #141414;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline-gold {
+      background: transparent;
+      color: #f5c438;
+      border: 1px solid #f5c438;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    .panel {
+      background: #141720;
+      border: 1px solid #252a38;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .panel-hover { transition: border-color 0.15s, transform 0.15s; cursor: pointer; }
+    .panel-hover:hover { border-color: #f5c438; transform: translateY(-1px); }
+
+    /* 口令转化横幅 */
+    .redeem-box {
+      background: linear-gradient(135deg, #191d28 0%, #24293a 100%);
+      border: 1px solid rgba(245, 196, 56, 0.72);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 196, 56, 0.15);
+      padding: 5px 12px;
+      border-radius: 6px;
+      color: #fde68a;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .copy-btn {
+      background: #f5c438;
+      color: #141414;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 二级子分类条 */
+    .sub-bar {
+      background: #141720;
+      border-bottom: 1px solid #252a38;
+      padding: 12px 24px;
+    }
+    .sub-bar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill-tab {
+      background: transparent;
+      color: #b8bfce;
+      border: 1px solid transparent;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pill-tab:hover { color: #ffffff; }
+    .pill-tab.active {
+      background: rgba(245, 196, 56, 0.14);
+      border-color: #f5c438;
+      color: #f5c438;
+      font-weight: 700;
+    }
+
+    .mini-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 5px;
+    }
+    .tag-orange { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
+    .tag-blue { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+    .tag-green { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+
+    .search-input {
+      background: #0c0e14;
+      border: 1px solid #32384a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      width: 260px;
+      max-width: 100%;
+      font-size: 13px;
+    }
+
+    /* 表格样式 */
+    .gl-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+    .gl-table th, .gl-table td { border: 1px solid #2b3040; padding: 10px 12px; text-align: left; }
+    .gl-table th { background: #1c202d; color: #f5c438; font-weight: 700; }
+    .gl-table td { background: #131620; color: #d5dae4; }
+
+    /* 页脚 */
+    .gl-footer {
+      background: #07080b;
+      border-top: 1px solid #1d202b;
+      padding: 22px 24px;
+      font-size: 12px;
+      color: #7c8394;
+    }
+    .gl-footer-inner { max-width: 1040px; margin: 0 auto; }
+
+    /* 必应 SERP 仿真视图 */
+    .bing-box {
+      background: #ffffff;
+      color: #1f2328;
+      border: 1px solid #d8dee4;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    .bing-top {
+      background: #f8f9fa;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .bing-search-bar {
+      flex: 1;
+      min-width: 240px;
+      max-width: 520px;
+      background: #fff;
+      border: 1px solid #cfd4dc;
+      border-radius: 999px;
+      padding: 8px 18px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .bing-body {
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 768px) {
+      .bing-body { grid-template-columns: 1fr; }
+      .hero-h1 { font-size: 26px; }
+    }
+    .sitelink-item {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .sitelink-item:hover { background: #f5f8ff; }
+    .sitelink-title { color: #1a0dab; font-size: 16px; font-weight: 500; }
+    .sitelink-desc { color: #4d5156; font-size: 12.5px; margin-top: 3px; }
+    .rel-pill {
+      padding: 9px 14px;
+      border: 1px solid #e2e5ec;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      background: #fafafa;
+    }
+    .rel-pill:hover { background: #f0f4ff; border-color: #b8cdf8; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="show-notes">
+  <div class="wrap">
+
+    <!-- 顶部演示切换栏（方便异地产品与研发一键切换视角与查看批注） -->
+    <div class="ctrl-bar">
+      <div class="ctrl-group">
+        <span class="ctrl-label">🎛️ 给梨官网改版交互演示：</span>
+        <button id="btn-mode-site" class="btn-tab active" onclick="switchMode('site')">🌐 官网 6 大入口上线实景 (可点击切换)</button>
+        <button id="btn-mode-bing" class="btn-tab" onclick="switchMode('bing')">🔍 必应(Bing)搜索「给梨」霸屏大子链预览</button>
+        <button id="btn-notes" class="btn-note-toggle active" onclick="toggleNotes()">💡 隐藏/显示产研改动批注</button>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-sub">模拟搜索来路 (测试下载埋点归因)：</span>
+        <button id="ch-baidu" class="btn-ch active" onclick="setChannel('baidu')">百度搜索进站</button>
+        <button id="ch-bing" class="btn-ch" onclick="setChannel('bing')">必应搜索进站</button>
+        <button id="ch-default" class="btn-ch" onclick="setChannel('default')">直接访问</button>
+      </div>
+    </div>
+
+    <!-- ================= 视图 B：必应搜索品牌词大面积霸屏样式预览 ================= -->
+    <div id="bing-serp-view" class="bing-box hidden">
+      <div class="bing-top">
+        <div style="font-weight:800; color:#0078d4; font-size:15px;">Microsoft Bing 国内版</div>
+        <div class="bing-search-bar">
+          <span>给梨加速器</span>
+          <span style="color:#0078d4;">🔍</span>
+        </div>
+        <span style="font-size:12px; color:#555;">👇 点击下方任意蓝色子链，可直接跳入官网对应频道体验</span>
+      </div>
+
+      <div class="bing-body">
+        <div>
+          <div style="font-size:12px; color:#666; margin-bottom:14px;">约 26,800 条结果 · 官网上线顶部一级导航并完成 301 收录后，必应自动触发以下大面积站点子链（Sitelinks）</div>
+
+          <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#333; margin-bottom:4px;">
+            <span style="width:22px; height:22px; border-radius:50%; background:#111; color:#f5c438; display:inline-flex; align-items:center; justify-content:center; font-weight:900;">G</span>
+            <div>
+              <div style="font-weight:600;">给梨加速器官网</div>
+              <div style="color:#006d21;">https://www.geilijiasu.com</div>
+            </div>
+          </div>
+
+          <div onclick="jumpFromBing('home')" style="color:#1a0dab; font-size:19px; font-weight:600; cursor:pointer; margin-bottom:5px;">
+            给梨加速器官网 - 永久免费·真给力的PC与手游专线加速器
+          </div>
+          <div style="color:#4d5156; font-size:13px; margin-bottom:14px;">
+            给梨加速器官方网站，支持 Steam、PUBG、Roblox、暗区突围国际服等超 20,000 款海内外游戏极速加速。新用户兑换码解锁终身免费 VIP 每日领超 10 小时可自动暂停时长，全时段零排队！
+          </div>
+
+          <div style="padding-left:18px; border-left:3px solid #eef1f6;">
+            <div class="sitelink-item" onclick="jumpFromBing('download')">
+              <div>
+                <div class="sitelink-title">下载中心 - PC电脑版与手机App</div>
+                <div class="sitelink-desc">提供给梨加速器 Windows 电脑客户端、安卓官方原版 App（支持内置外服下载）与 iOS 高速获取...</div>
+              </div>
+              <span style="color:#888; font-size:18px;">›</span>
+            </div>
+            <div class="sitelink-item" onclick="jumpFromBing('games')">
+              <div>
+                <div class="sitelink-title">支持游戏加速库 (20000+款)</div>
+                <div class="sitelink-desc">一键查询支持加速的国际服手游、Steam/战网端游及橙标「免时长免费加速」精选游戏名单...</div>
+              </div>
+              <span style="color:#888; font-size:18px;">›</span>
+            </div>
+            <div class="sitelink-item" onclick="jumpFromBing('guide')">
+              <div>
+                <div class="sitelink-title">教程资讯中心</div>
+                <div class="sitelink-desc">汇总外服游戏正版下载注册教程、Steam报错代码-118修复及晚高峰跳Ping丢包解决指南...</div>
+              </div>
+              <span style="color:#888; font-size:18px;">›</span>
+            </div>
+            <div class="sitelink-item" onclick="jumpFromBing('lan')">
+              <div>
+                <div class="sitelink-title">免费异地组网联机</div>
+                <div class="sitelink-desc">内置免费虚拟局域网联机工具，无需公网 IP 畅玩《我的世界》《幻兽帕鲁》等超百款联机游戏...</div>
+              </div>
+              <span style="color:#888; font-size:18px;">›</span>
+            </div>
+            <div class="sitelink-item" onclick="jumpFromBing('welfare')">
+              <div>
+                <div class="sitelink-title">福利兑换 - 解锁终身免费VIP</div>
+                <div class="sitelink-desc">给梨加速器最新官方兑换码双端激活路径说明，每日领超 10 小时可暂停时长，SVIP 仅 2.9元/7天...</div>
+              </div>
+              <span style="color:#888; font-size:18px;">›</span>
+            </div>
+          </div>
+          <div style="font-size:12px; color:#1a0dab; margin-top:10px;">仅显示来自 geilijiasu.com 的结果（首屏纵向霸屏超 75%，比外星仔“联系我们/关于我们”转化效率高数倍）</div>
+        </div>
+
+        <div>
+          <div style="font-weight:700; font-size:14px; margin-bottom:12px;">相关搜索（现已与左侧 5 大频道一一对应）</div>
+          <div class="rel-pill" onclick="jumpFromBing('download')">🔍 <b style="color:#c00;">给梨</b>加速器电脑版 <span style="color:#059669; float:right;">→ 下载中心承接</span></div>
+          <div class="rel-pill" onclick="jumpFromBing('games')">🔍 <b style="color:#c00;">给梨</b>加速器国际服 <span style="color:#059669; float:right;">→ 支持游戏库承接</span></div>
+          <div class="rel-pill" onclick="jumpFromBing('welfare')">🔍 <b style="color:#c00;">给梨</b>加速器兑换码 <span style="color:#059669; float:right;">→ 福利兑换承接</span></div>
+          <div class="rel-pill" onclick="jumpFromBing('lan')">🔍 <b style="color:#c00;">给梨</b>我的世界联机 <span style="color:#059669; float:right;">→ 免费联机承接</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 视图 A：给梨官网真实上线交互浏览器 ================= -->
+    <div id="live-site-view" class="browser-shell">
+
+      <!-- 仿真地址栏 -->
+      <div class="browser-bar">
+        <div class="dots">
+          <span class="dot" style="background:#ef4444;"></span>
+          <span class="dot" style="background:#f59e0b;"></span>
+          <span class="dot" style="background:#10b981;"></span>
+        </div>
+        <div class="url-box">
+          <span><span class="url-lock">🔒 https://www.geilijiasu.com</span><span id="sim-url-path" class="url-path">/</span></span>
+          <span id="sim-channel-pill" class="ch-pill">当前来路：百度搜索</span>
+        </div>
+      </div>
+
+      <!-- ★ 1:1 复刻官网黑色顶栏 + 植入 6 大入口 ★ -->
+      <header class="gl-header">
+        <div class="gl-header-inner">
+          <img
+            onclick="navTo('home')"
+            class="gl-logo"
+            alt="给梨加速器官网"
+            src="data:image/png;base64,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"
+          />
+
+          <nav class="gl-nav" aria-label="官网主导航">
+            <a href="javascript:void(0)" onclick="navTo('home')" data-nav="home" class="gl-nav-item active">首页</a>
+            <a href="javascript:void(0)" onclick="navTo('download')" data-nav="download" class="gl-nav-item">下载中心</a>
+            <a href="javascript:void(0)" onclick="navTo('games')" data-nav="games" class="gl-nav-item">支持游戏库</a>
+            <a href="javascript:void(0)" onclick="navTo('guide')" data-nav="guide" class="gl-nav-item">教程资讯</a>
+            <a href="javascript:void(0)" onclick="navTo('lan')" data-nav="lan" class="gl-nav-item">免费联机 <span class="badge-free">FREE</span></a>
+            <a href="javascript:void(0)" onclick="navTo('welfare')" data-nav="welfare" class="gl-nav-item">福利兑换 <span class="badge-vip">领VIP</span></a>
+          </nav>
+
+          <div class="gl-actions">
+            <span style="cursor:pointer;">登录</span>
+            <button class="gl-dl-btn" onclick="navTo('download')">下载</button>
+            <span style="cursor:pointer;">社群</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container" style="padding-top:10px; padding-bottom:0;">
+        <div class="dev-note">
+          <strong>🛠️ 产研对接批注（顶部导航栏）：</strong>现网 Logo 与右侧登录/下载之间有约 600px 留白，正好放入这 6 个一级 <code>&lt;nav&gt;&lt;a href="..."&gt;</code> 真实链接（不要写成无 href 的 JS 按钮）。上线收录后，必应会自动提取这几个一级频道生成大面积站点子链（Sitelinks）。
+        </div>
+      </div>
+
+      <!-- 动态主体容器 -->
+      <main id="page-container"></main>
+
+      <!-- 页脚 -->
+      <footer class="gl-footer">
+        <div class="gl-footer-inner">
+          <div class="dev-note" style="margin-bottom:12px;">
+            <strong>🛠️ 产研对接批注（页脚与域名合并）：</strong>① 运维将 <code>http://</code> 与不带 <code>www</code> 的网址全部一步 <code>301</code> 重定向至 <code>https://www.geilijiasu.com</code>，删掉旧广东备案号，统一保留 <code>鄂ICP备2025130255号-6</code>；② 外部官网友链加上 <code>rel="nofollow"</code> 防止首页权重外泄，增加站内 SEO 频道直达链接。
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid #171a24;">
+            <div>
+              <strong style="color:#b0b7c6;">站内频道直达：</strong>
+              <a href="javascript:void(0)" onclick="navTo('download')" style="margin-right:12px;">客户端下载中心</a>
+              <a href="javascript:void(0)" onclick="navTo('games')" style="margin-right:12px;">热门支持游戏库</a>
+              <a href="javascript:void(0)" onclick="navTo('guide')" style="margin-right:12px;">外服下载与排障教程</a>
+              <a href="javascript:void(0)" onclick="navTo('lan')" style="margin-right:12px;">MC/帕鲁免费异地组网</a>
+              <a href="javascript:void(0)" onclick="navTo('welfare')">终身免费VIP兑换码</a>
+            </div>
+            <div>友情链接（已加 nofollow）：PUBG官方 · STEAM官方 · EPIC官方 · Rockstargame官方</div>
+          </div>
+          <div style="padding-top:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+            <span>域名ICP备案号：鄂ICP备2025130255号-6 | 增值电信业务经营许可证 B1-20261853 | 鄂B2-20230428 | 武汉连鲤科技有限公司</span>
+            <span>用户协议 | 隐私协议</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const STATE = {
+      mode: 'site',
+      page: 'home',
+      channel: 'baidu',
+      guideFilter: 'all',
+      gameFilter: 'all',
+      gameSearch: '',
+      activeArticleId: null,
+      activeGameSlug: null,
+    };
+
+    const CODES = {
+      baidu: { code: 'GEILI666', label: '当前来路：百度搜索 (下载埋点标记 seo_baidu)' },
+      bing: { code: 'GEILI666', label: '当前来路：必应搜索 (下载埋点标记 seo_bing)' },
+      default: { code: 'GEILI666', label: '当前来路：直接访问 (下载埋点标记 seo_direct)' },
+    };
+
+    const GAMES = [
+      { slug: 'steam', name: 'Steam商店与手机版', en: 'Steam', ping: '25~45ms', regions: '香港 / 台湾 / 日韩 / 新加坡', freeTime: true, appDown: true, lan: false, pain: '解决错误代码-118/-105打不开、更新0B/s；给梨App内享steam手机版橙标免时长一键下载！' },
+      { slug: 'roblox', name: 'Roblox (罗布乐思国际服)', en: 'Roblox', ping: '35~55ms', regions: '国际服 / 亚服 / 美服 / 港台', freeTime: false, appDown: true, lan: false, pain: '给梨移动榜 Top 1！安卓App内一键下载正版包，解决人机验证转圈与报错279' },
+      { slug: 'arena-breakout', name: '暗区突围 (国际服/台服/Lite)', en: 'Arena Breakout', ping: '28~48ms', regions: '国际服 / Lite版 / 台服 / 国服免时长', freeTime: true, appDown: true, lan: false, pain: 'App内置标准版与低配Lite版正版下载，解决地区限制锁区报错' },
+      { slug: 'maplestory-worlds', name: '冒险岛世界 (Artale怀旧服)', en: 'MapleStory Worlds', ping: '30~50ms', regions: '繁中服 / 国际服 / 韩服', freeTime: false, appDown: true, lan: false, pain: '支持PC与手机互通！App搜冒险岛世界直接下载，解决Nexon锁区与换频掉线' },
+      { slug: 'brown-dust-2', name: '棕色尘埃 2 (国际服)', en: 'Brown Dust 2', ping: '35~55ms', regions: '全球统一服 (PC+手机互通)', freeTime: false, appDown: true, lan: false, pain: 'App内一键下原版包，满速拉取高清立绘包告别卡 Checking 更新' },
+      { slug: 'minecraft', name: '我的世界 (Minecraft)', en: 'Minecraft', ping: '15~35ms', regions: '免费异地组网 / 国际服 / 国服免时长', freeTime: true, appDown: false, lan: true, pain: '内置免费异地组网联机工具！无需公网IP免租服一键建房拉好友玩整合包' },
+      { slug: 'palworld', name: '幻兽帕鲁 (Palworld)', en: 'Palworld', ping: '20~40ms', regions: '免费异地组网 / 亚服 / 日服', freeTime: false, appDown: false, lan: true, pain: '支持4人邀请码加速与32人本地专用服免费异地组网穿透' },
+      { slug: 'gta5-enhanced', name: 'GTA5 增强版 & R星平台', en: 'GTA V Enhanced', ping: '30~50ms', regions: '港台专线 / 新加坡 / 日韩', freeTime: false, appDown: false, lan: false, pain: '同步穿透 Rockstar 启动器，根治离线模式报错 1000.50 与线上卡云' }
+    ];
+
+    const ARTICLES = [
+      { id: 1, cat: 'download', catName: '外服入坑教程', slug: 'arena-breakout-global-download.html', title: '暗区突围国际服怎么下载注册？2026安卓iOS/台服与Lite版安装教程', summary: '无需网盘找包！给梨App内搜【暗区】直接点下载获取标准版/Lite版，附Level Infinite邮箱注册与锁区解除步骤。', tag: '暗区突围', views: '移动热搜 2,308/日' },
+      { id: 2, cat: 'download', catName: '外服入坑教程', slug: 'maplestory-worlds-artale-guide.html', title: '冒险岛怀旧服(Artale/冒险岛世界)怎么下载注册？双端互通入坑教程', summary: '详解MapleStory Worlds与Artale繁中服关系、App一键下载、Nexon账号注册及Google二步验证绑定流程。', tag: '冒险岛世界', views: 'PC热搜 28,648/日' },
+      { id: 3, cat: 'fix', catName: '网络报错排障', slug: 'fix-steam-error-118-mobile.html', title: 'Steam商店打不开报错-118/手机版怎么下载？双端免费提速修复教程', summary: '3秒看懂-118/-105报错根源，切换下载地区跑满千兆带宽，给梨App内享steam手机版橙标免时长免费下载加速！', tag: 'Steam', views: '高转化救火词' },
+      { id: 4, cat: 'lan', catName: '联机建房指南', slug: 'mc-palworld-free-lan-guide.html', title: '我的世界/幻兽帕鲁怎么和好友免费异地联机？无需公网IP与租服教程', summary: '告别每月几十块租云服务器！用给梨内置免费异地组网工具30秒建虚拟局域网，附Java防火墙放行防报错贴士。', tag: '我的世界/帕鲁', views: '独家1拉4裂变' },
+      { id: 5, cat: 'fix', catName: '网络报错排障', slug: 'fix-gta5-rockstar-offline.html', title: 'GTA5增强版线上进不去/R星平台提示离线模式怎么办？4步快速修复', summary: '双加速穿透R星Social Club，删除缓存文件夹治好顽固离线模式，附资源监视器挂起8秒秒进单人公开战局秘籍。', tag: 'GTA5/R星', views: 'PC硬核排障' },
+      { id: 6, cat: 'news', catName: '新游加速资讯', slug: 'best-game-accelerator.html', title: '2026好用的游戏加速器哪个好？支持自动暂停与终身免费VIP实测横评', summary: '算清包月30元/月与忘点暂停偷跑账单！实测给梨终身免费VIP(日领10h自动停表) + 2.9元7天/9.9元包月SVIP性价比。', tag: '选型横评', views: '商业收口支柱页' }
+    ];
+
+    function toggleNotes() {
+      document.body.classList.toggle('show-notes');
+      document.getElementById('btn-notes').classList.toggle('active');
+    }
+
+    function copyCode(btn) {
+      const code = CODES[STATE.channel].code;
+      if (navigator.clipboard) navigator.clipboard.writeText(code);
+      const old = btn.innerText;
+      btn.innerText = '已复制 ' + code + ' ✓';
+      setTimeout(() => { btn.innerText = old; }, 1600);
+    }
+
+    function renderRedeemBox(titleText) {
+      const c = CODES[STATE.channel];
+      return `
+        <div class="redeem-box">
+          <div>
+            <div style="font-size:16px; font-weight:800; color:#f5c438;">⚡ ${titleText || '给梨加速器 · 注册送1h + 口令解锁「终身免费VIP」'}</div>
+            <div style="font-size:13px; color:#d0d5e2; margin-top:4px;">进入任务中心每日不到10分钟领超 <strong>10小时可暂停时长</strong> · 关软件自动停表 · PC与手机双端互通</div>
+            <div class="code-badge">
+              <span>当前渠道专属兑换码：<strong style="font-size:15px; color:#fff;">${c.code}</strong></span>
+              <button class="copy-btn" onclick="copyCode(this)">一键复制口令</button>
+              <span style="color:#9aa1b2; font-size:12px;">(PC端:首页右下角兑换 | 手机端:我的-兑换中心)</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-gold" onclick="navTo('download')">💻 下载 PC 电脑版</button>
+            <button class="btn-outline-gold" onclick="navTo('download')">📱 下载手机 App</button>
+          </div>
+        </div>
+        <div class="dev-note">
+          <strong>🛠️ 产研与数分对接批注（兑换码 + 搜索来源埋点）：</strong>① 官网全站统一配置 1 个专属兑换码（前期未定可留空隐藏，后台填码后全站历史文章一秒生效）；② 前端在玩家首次进站时读取 <code>document.referrer</code>（识别 <code>baidu.com</code> / <code>bing.com</code>）并本地缓存 30 天防止跨页丢失，点击下载按钮时自动上报「搜索渠道 <code>seo_${STATE.channel}</code> + 首次落地页 URL」埋点！
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      return `
+        <section class="hero-bg">
+          <div class="container">
+            <div class="dev-note">
+              <strong>🛠️ 产研对接批注（首页语义化改造）：</strong>现网首页文字全焊死在 CSS 背景图里（搜索引擎抓出来是白板）。改版时保持视觉不变，将主标题改为真实 <code>&lt;h1&gt;</code> 标签，融入日常形容词“真给力”（零商标侵权风险且 100% 命中百度/必应“给力加速器”分词），同时把旧图的 <code>2000+</code> 修正为 <code>20,000+</code>。
+            </div>
+            <span class="tag-pill">电竞级独立专线 · 全时段零排队 · 不加速自动暂停</span>
+            <h1 class="hero-h1"><span style="color:#f5c438;">永久免费</span> · 真给力的PC与手游专业加速器</h1>
+            <p class="hero-sub">支持 Steam、PUBG、Roblox、暗区突围国际服等超 20,000 款全球热门好游极速加速。移动端内置正版外服一键下载，PC 端集成免费异地组网联机工具！</p>
+
+            <div class="stat-row">
+              <div class="stat-card">
+                <div class="stat-num">99%</div>
+                <div class="stat-txt">延迟有效降低</div>
+              </div>
+              <div class="stat-card" style="border-color:rgba(245,196,56,0.5);">
+                <div class="stat-num">20,000+</div>
+                <div class="stat-txt" style="color:#fcd34d;">支持游戏 (已修正)</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num">0¥</div>
+                <div class="stat-txt">口令解锁终身免费VIP</div>
+              </div>
+            </div>
+
+            <div class="cta-row">
+              <button class="btn-gold" onclick="navTo('download')">🪟 PC端下载 (.exe高速直链)</button>
+              <button class="btn-gold" onclick="navTo('download')">📱 移动端下载 (内置外服下包)</button>
+              <button class="btn-outline-gold" onclick="navTo('lan')">🤝 免费异地组网联机</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="container">
+          <div class="grid-2">
+            <div class="panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h2 style="margin:0; font-size:17px; color:#fff;">🔥 热门支持加速游戏专区</h2>
+                <a href="javascript:void(0)" onclick="navTo('games')" style="font-size:12px; color:#f5c438;">查看全部 20,000+ 款 →</a>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                ${GAMES.slice(0, 6).map(g => `
+                  <div class="panel panel-hover" style="padding:10px 12px; background:#0e1017; display:flex; justify-content:space-between; align-items:center;" onclick="openGame('${g.slug}')">
+                    <span style="font-size:13px; font-weight:600; color:#e5e7eb;">${g.name}</span>
+                    <span style="font-size:12px; color:#f5c438;">加速 ›</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h2 style="margin:0; font-size:17px; color:#fff;">📘 最新外服下载与报错排障指南</h2>
+                <a href="javascript:void(0)" onclick="navTo('guide')" style="font-size:12px; color:#f5c438;">进入教程资讯中心 →</a>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:9px;">
+                ${ARTICLES.slice(0, 4).map(a => `
+                  <div class="panel panel-hover" style="padding:9px 12px; background:#0e1017; font-size:13px; display:flex; justify-content:space-between; gap:8px;" onclick="openArticle(${a.id})">
+                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#e5e7eb;">[${a.catName}] ${a.title}</span>
+                    <span style="color:#9ca3af; flex-shrink:0;">阅读 ›</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDownload() {
+      const c = CODES[STATE.channel];
+      return `
+        <div class="container">
+          <h1 style="font-size:24px; margin:0 0 6px; color:#fff;">给梨加速器客户端下载中心（PC / 安卓 / iOS 双端互通）</h1>
+          <p style="color:#9aa1b2; margin:0 0 20px; font-size:13px;">独立承接必应与百度品牌长尾词「给梨加速器电脑版 / 给梨官方App下载」，并在必应品牌搜索首屏展示独立下载子链</p>
+
+          <div class="grid-4">
+            <div class="panel" style="border-color:rgba(245,196,56,0.6);">
+              <h2 style="font-size:18px; color:#f5c438; margin:0 0 8px;">💻 Windows 电脑版</h2>
+              <p style="font-size:12.5px; color:#9aa1b2; min-height:38px;">支持 Win10/11 · 含 Steam 满速专线与免费异地组网联机模块</p>
+              <button class="btn-gold" style="width:100%; padding:10px; font-size:13px;">立即下载 .exe 安装包</button>
+              <div style="font-size:11px; color:#6b7280; margin-top:8px; font-family:monospace;">自动附带参数: ?src=seo_${STATE.channel}</div>
+            </div>
+            <div class="panel">
+              <h2 style="font-size:18px; color:#fff; margin:0 0 8px;">🤖 Android 官网原版</h2>
+              <p style="font-size:12.5px; color:#9aa1b2; min-height:38px;">内置 Roblox / 暗区国际服 / 棕色尘埃2 / Steam手机版一键下载！</p>
+              <button class="btn-outline-gold" style="width:100%; padding:10px; font-size:13px;">下载安卓官网原版 APK</button>
+              <div style="font-size:11px; color:#34d399; margin-top:8px;">★ 推荐安装官网原版支持外服下包</div>
+            </div>
+            <div class="panel">
+              <h2 style="font-size:18px; color:#fff; margin:0 0 8px;">🍎 iOS 苹果端</h2>
+              <p style="font-size:12.5px; color:#9aa1b2; min-height:38px;">App Store 官方上架，免越狱稳定加速全球手游与港澳台服</p>
+              <button class="btn-outline-gold" style="width:100%; padding:10px; font-size:13px;">查看 App Store 安装指引</button>
+            </div>
+            <div class="panel">
+              <h2 style="font-size:18px; color:#fff; margin:0 0 8px;">🎮 PC 主机加速端</h2>
+              <p style="font-size:12.5px; color:#9aa1b2; min-height:38px;">专项优化 Switch / PS5 / Xbox 商店下载提速与联机 NAT 全开</p>
+              <button class="btn-outline-gold" style="width:100%; padding:10px; font-size:13px;">下载主机加速专版</button>
+            </div>
+          </div>
+
+          ${renderRedeemBox('安装登录后输入专属兑换码 ' + c.code + ' 永久激活终身免费 VIP')}
+        </div>
+      `;
+    }
+
+    function renderGames() {
+      if (STATE.activeGameSlug) {
+        const g = GAMES.find(x => x.slug === STATE.activeGameSlug) || GAMES[0];
+        return `
+          <div class="container">
+            <a href="javascript:void(0)" onclick="STATE.activeGameSlug=null;render();" style="color:#f5c438; font-size:13px;">← 返回支持游戏加速库 (/games)</a>
+            <div class="panel" style="margin-top:14px;">
+              <div style="margin-bottom:10px;">
+                ${g.freeTime ? '<span class="mini-tag tag-orange">🔥 橙标免时长免费加速</span>' : ''}
+                ${g.appDown ? '<span class="mini-tag tag-blue">📲 给梨App内置一键下载</span>' : ''}
+                ${g.lan ? '<span class="mini-tag tag-green">🤝 支持免费异地组网联机</span>' : ''}
+              </div>
+              <h1 style="font-size:24px; color:#fff; margin:6px 0 10px;">${g.name}加速器免费下载_${g.en}延迟高闪退卡顿解决方法</h1>
+              <p style="color:#d0d5e2;">已覆盖加速区服：<strong>${g.regions}</strong> · 专线实测参考延迟：<strong style="color:#f5c438;">${g.ping}</strong></p>
+              <p style="color:#9aa1b2;">核心解决痛点：${g.pain}</p>
+              ${renderRedeemBox('一键加速《' + g.name + '》· 晚高峰零排队零丢包')}
+            </div>
+          </div>
+        `;
+      }
+
+      const list = GAMES.filter(g => {
+        if (STATE.gameFilter === 'free' && !g.freeTime) return false;
+        if (STATE.gameFilter === 'down' && !g.appDown) return false;
+        if (STATE.gameFilter === 'lan' && !g.lan) return false;
+        if (STATE.gameSearch && !(g.name + g.en).toLowerCase().includes(STATE.gameSearch.toLowerCase())) return false;
+        return true;
+      });
+
+      return `
+        <div class="container">
+          <div class="dev-note">
+            <strong>🛠️ 产研对接批注（程序化游戏库 /games/[slug]）：</strong>对标升级 <code>biubiu001.com/pcjsq/</code>（biubiu 全站首页命中率最高的目录）。研发直接读取给梨后台支持游戏表批量生成静态页，自动挂载支持区服、免时长/App可下载角标与 <code>FAQPage</code> 结构化数据，批量收割“某游戏+加速器”精准搜索词。
+          </div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+            <div>
+              <h1 style="font-size:23px; margin:0; color:#fff;">支持游戏加速库（点击任意卡片预览单游戏 SEO 落地页）</h1>
+            </div>
+            <input class="search-input" type="text" placeholder="搜索游戏，如 Roblox / 暗区 / Steam..." value="${STATE.gameSearch}" oninput="STATE.gameSearch=this.value;render();" />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+            ${[
+              ['all', '全部支持游戏 (20,000+)'],
+              ['down', '📲 App内置一键下载'],
+              ['free', '🔥 橙标免时长专区'],
+              ['lan', '🤝 支持免费异地联机']
+            ].map(([k, label]) => `
+              <button class="pill-tab ${STATE.gameFilter === k ? 'active' : ''}" onclick="STATE.gameFilter='${k}';render();">${label}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid-4">
+            ${list.map(g => `
+              <div class="panel panel-hover" onclick="openGame('${g.slug}')">
+                <div style="font-weight:700; font-size:15px; color:#f5c438; margin-bottom:6px;">${g.name}</div>
+                <div style="font-size:12px; color:#9aa1b2; margin-bottom:10px;">${g.regions}</div>
+                <div style="margin-bottom:8px;">
+                  ${g.freeTime ? '<span class="mini-tag tag-orange">免时长</span>' : ''}
+                  ${g.appDown ? '<span class="mini-tag tag-blue">App内下载</span>' : ''}
+                  ${g.lan ? '<span class="mini-tag tag-green">免费组网</span>' : ''}
+                </div>
+                <div style="font-size:12px; color:#6b7280;">参考延迟 ${g.ping} · 查看详情 ›</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGuide() {
+      if (STATE.activeArticleId) {
+        const a = ARTICLES.find(x => x.id === STATE.activeArticleId) || ARTICLES[0];
+        return `
+          <div class="container">
+            <div style="font-size:12.5px; color:#9aa1b2; margin-bottom:12px;">
+              <a href="javascript:void(0)" onclick="navTo('home')" style="color:#f5c438;">给梨首页</a> &gt;
+              <a href="javascript:void(0)" onclick="STATE.activeArticleId=null;render();" style="color:#f5c438;">教程资讯 (/guide)</a> &gt;
+              <span>${a.catName}</span>
+            </div>
+
+            <h1 style="font-size:25px; color:#fff; margin:0 0 8px;">${a.title}</h1>
+            <div style="font-size:12px; color:#858d9f; margin-bottom:12px;">分类：${a.catName} · 关联游戏：${a.tag} · Next.js 服务端静态 HTML 直出</div>
+
+            ${renderRedeemBox('30秒速通方案：《' + a.tag + '》一键下载与低延迟专线修复')}
+
+            <div class="panel" style="line-height:1.8; color:#d8dde8;">
+              <h2 style="font-size:18px; color:#fff; margin-top:0;">一、 常见报错表现与原因速查表（利于必应与 AI 搜索摘要抓取）</h2>
+              <table class="gl-table">
+                <thead>
+                  <tr><th>异常现象 / 报错提示</th><th>发生概率</th><th>核心诱因</th><th>对应解法</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>卡加载界面转圈 / 提示所在地区不支持锁区</td><td>75%</td><td>海外服封锁国内直连 IP 或跨网丢包</td><td>开启给梨加速器专线后启动游戏</td></tr>
+                  <tr><td>应用商店搜不到安装包或版本过期</td><td>15%</td><td>国区商店未上架外服客户端</td><td>使用给梨安卓原版 App 内置【下载】一键获取</td></tr>
+                  <tr><td>本地 DNS 缓存冲突或代理端口残留</td><td>10%</td><td>旧代理未正常关闭</td><td>关闭系统代理并执行 ipconfig /flushdns</td></tr>
+                </tbody>
+              </table>
+              <h2 style="font-size:18px; color:#fff;">二、 详细图文操作流程（节选预览）</h2>
+              <p>${a.summary}</p>
+              <p style="font-size:12.5px; color:#9aa1b2;">（注：首批全部 10 篇高转化 Markdown 完整成稿均已撰写完毕，上线时直接渲染完整步骤、双端兑换截图与文末双向推荐内链。）</p>
+            </div>
+            <div style="margin-top:16px;">
+              <button class="btn-outline-gold" style="padding:8px 16px; font-size:12.5px;" onclick="STATE.activeArticleId=null;render();">← 返回教程资讯列表</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const filtered = ARTICLES.filter(a => STATE.guideFilter === 'all' || a.cat === STATE.guideFilter);
+      return `
+        <div class="sub-bar">
+          <div class="sub-bar-inner">
+            ${[
+              ['all', '全部文章'],
+              ['download', '外服入坑教程 (拉新主力)'],
+              ['fix', '网络报错排障 (高转化救火)'],
+              ['lan', '联机建房指南 (1拉4裂变)'],
+              ['news', '新游加速资讯 (选型横评)']
+            ].map(([k, label]) => `
+              <button class="pill-tab ${STATE.guideFilter === k ? 'active' : ''}" onclick="STATE.guideFilter='${k}';render();">${label}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="dev-note">
+            <strong>🛠️ 产研对接批注（教程资讯 /guide）：</strong>砍掉 biubiu 占比 78% 但几乎不转化的国服单机角色攻略，集中火力做上方 4 个高转化子栏目。点击下方任意文章标题可预览高转化详情页结构（首屏速通下载卡 + 结构化对比表 + 动态口令）。
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h1 style="font-size:21px; margin:0; color:#fff;">外服入坑下载与游戏报错排障专栏（点击任意文章体验详情页）</h1>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            ${filtered.map(a => `
+              <div class="panel panel-hover" onclick="openArticle(${a.id})" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                <div style="flex:1 1 480px;">
+                  <div style="margin-bottom:5px;">
+                    <span class="mini-tag tag-orange">${a.catName}</span>
+                    <strong style="font-size:16px; color:#fff;">${a.title}</strong>
+                  </div>
+                  <div style="font-size:13px; color:#9aa1b2;">${a.summary}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:12px; color:#34d399; font-weight:600;">${a.views}</div>
+                  <div style="font-size:12px; color:#f5c438; margin-top:4px;">查看落地页 ›</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLan() {
+      return `
+        <div class="container">
+          <span class="mini-tag tag-green" style="font-size:12px; padding:4px 10px;">给梨独家差异化护城河 · 1 个房主拉 4 个队友下载</span>
+          <h1 style="font-size:26px; color:#fff; margin:12px 0 8px;">免费异地组网联机工具 — 无需公网 IP，0 元开荒百款联机游戏</h1>
+          <p style="color:#c8cdd8; margin:0 0 22px;">不用每月花 50~100 元租云服务器，也不用折腾繁琐的内网穿透映射！支持《我的世界》Java整合包、《幻兽帕鲁》32人私服、《饥荒联机版》《泰拉瑞亚》一键虚拟局域网直连。</p>
+
+          <div class="grid-3">
+            <div class="panel">
+              <div style="color:#f5c438; font-weight:900; font-size:16px; margin-bottom:6px;">第 1 步：全员安装登录</div>
+              <div style="font-size:13px; color:#9aa1b2;">房主与联机好友在电脑安装【给梨加速器 PC 端】，进入【异地组网联机】功能面板。</div>
+            </div>
+            <div class="panel">
+              <div style="color:#f5c438; font-weight:900; font-size:16px; margin-bottom:6px;">第 2 步：创建房间发口令</div>
+              <div style="font-size:13px; color:#9aa1b2;">房主点击创建房间并复制房间号发到微信/开黑群，好友粘贴房间号一键加入同一虚拟局域网。</div>
+            </div>
+            <div class="panel">
+              <div style="color:#f5c438; font-weight:900; font-size:16px; margin-bottom:6px;">第 3 步：填入虚拟 IP 秒进</div>
+              <div style="font-size:13px; color:#9aa1b2;">游戏内对局域网开放后，队友输入「房主虚拟IP:端口号」即可跨电信/移动/校园网稳定畅玩！</div>
+            </div>
+          </div>
+
+          ${renderRedeemBox('异地组网联机完全免费 · 顺手输入口令领海外大作终身免费 VIP')}
+        </div>
+      `;
+    }
+
+    function renderWelfare() {
+      const c = CODES[STATE.channel];
+      return `
+        <div class="container">
+          <h1 style="font-size:24px; color:#fff; margin:0 0 6px;">终身免费 VIP 兑换码激活指引 & SVIP 会员价格表</h1>
+          <p style="color:#9aa1b2; font-size:13px; margin:0 0 16px;">官方收口必应与百度高频搜索词「给梨兑换码 / 给梨加速器兑换码」，防止流量外溢到第三方营销号</p>
+
+          ${renderRedeemBox('当前专属终身免费 VIP 激活口令：' + c.code)}
+
+          <div class="grid-2" style="margin-bottom:20px;">
+            <div class="panel">
+              <h2 style="font-size:16px; color:#f5c438; margin:0 0 10px;">💻 PC 电脑端 3 步兑换路径</h2>
+              <ol style="margin:0; padding-left:18px; color:#d0d5e2; line-height:1.9; font-size:13px;">
+                <li>打开给梨加速器电脑版注册登录（默认立赠 1 小时体验时长）；</li>
+                <li>点击客户端 <strong>【首页】右下角【兑换码兑换】</strong> 入口；</li>
+                <li>输入口令 <strong style="color:#fff;">${c.code}</strong> 点击【兑换】，永久解锁任务中心（每日不到 10 分钟领超 10 小时可自动暂停时长）！</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <h2 style="font-size:16px; color:#f5c438; margin:0 0 10px;">📱 手机移动端 App 3 步兑换路径</h2>
+              <ol style="margin:0; padding-left:18px; color:#d0d5e2; line-height:1.9; font-size:13px;">
+                <li>打开给梨加速器官方 App 登录账号（PC 与手机时长互通）；</li>
+                <li>点击底部导航栏 <strong>【我的】➔【兑换中心】</strong>；</li>
+                <li>输入口令 <strong style="color:#fff;">${c.code}</strong> 点击【立即兑换】，激活内部专属终身 VIP！</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size:16px; color:#fff; margin:0 0 12px;">💎 懒得做日常任务？SVIP 免任务无限畅玩定价对比（不到传统大厂 1/3 价格）</h2>
+            <div class="grid-3" style="text-align:center;">
+              <div class="stat-card">
+                <div style="font-size:12px; color:#9aa1b2;">7天体验周卡</div>
+                <div class="stat-num" style="margin-top:4px;">¥2.9</div>
+              </div>
+              <div class="stat-card" style="border-color:#f5c438;">
+                <div style="font-size:12px; color:#f5c438; font-weight:700;">月度无限畅玩 (主推)</div>
+                <div class="stat-num" style="margin-top:4px;">¥9.9<span style="font-size:12px; font-weight:400;">/月</span></div>
+              </div>
+              <div class="stat-card">
+                <div style="font-size:12px; color:#9aa1b2;">年度无限畅玩 (日均不到2毛)</div>
+                <div class="stat-num" style="margin-top:4px;">¥69<span style="font-size:12px; font-weight:400;">/年</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function navTo(page) {
+      STATE.mode = 'site';
+      STATE.page = page;
+      STATE.activeArticleId = null;
+      STATE.activeGameSlug = null;
+      render();
+    }
+
+    function jumpFromBing(page) {
+      STATE.channel = 'bing';
+      navTo(page);
+    }
+
+    function openArticle(id) {
+      STATE.page = 'guide';
+      STATE.activeArticleId = id;
+      render();
+    }
+
+    function openGame(slug) {
+      STATE.page = 'games';
+      STATE.activeGameSlug = slug;
+      render();
+    }
+
+    function switchMode(m) {
+      STATE.mode = m;
+      render();
+    }
+
+    function setChannel(ch) {
+      STATE.channel = ch;
+      render();
+    }
+
+    function render() {
+      document.getElementById('btn-mode-site').className = 'btn-tab' + (STATE.mode === 'site' ? ' active' : '');
+      document.getElementById('btn-mode-bing').className = 'btn-tab' + (STATE.mode === 'bing' ? ' active' : '');
+
+      ['baidu', 'bing', 'default'].forEach(ch => {
+        document.getElementById('ch-' + ch).className = 'btn-ch' + (STATE.channel === ch ? ' active' : '');
+      });
+
+      document.getElementById('bing-serp-view').classList.toggle('hidden', STATE.mode !== 'bing');
+      document.getElementById('live-site-view').classList.toggle('hidden', STATE.mode !== 'site');
+
+      const pathMap = { home: '/', download: '/download', games: '/games', guide: '/guide', lan: '/lan', welfare: '/welfare' };
+      let urlPath = pathMap[STATE.page] || '/';
+      if (STATE.page === 'games' && STATE.activeGameSlug) urlPath = '/games/' + STATE.activeGameSlug;
+      if (STATE.page === 'guide' && STATE.activeArticleId) {
+        const art = ARTICLES.find(x => x.id === STATE.activeArticleId);
+        if (art) urlPath = '/guide/' + art.slug;
+      }
+      document.getElementById('sim-url-path').innerText = urlPath;
+      document.getElementById('sim-channel-pill').innerText = CODES[STATE.channel].label;
+
+      document.querySelectorAll('.gl-nav-item').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('data-nav') === STATE.page);
+      });
+
+      const container = document.getElementById('page-container');
+      if (STATE.page === 'home') container.innerHTML = renderHome();
+      else if (STATE.page === 'download') container.innerHTML = renderDownload();
+      else if (STATE.page === 'games') container.innerHTML = renderGames();
+      else if (STATE.page === 'guide') container.innerHTML = renderGuide();
+      else if (STATE.page === 'lan') container.innerHTML = renderLan();
+      else if (STATE.page === 'welfare') container.innerHTML = renderWelfare();
+    }
+
+    render();
+  </script>
+</body>
+</html>
