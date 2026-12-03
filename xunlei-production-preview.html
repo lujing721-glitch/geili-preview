@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>迅雷游戏助手 - 免费PC单机游戏修改器、自动云存档与高速下载工具</title>
+  <style>
+    /* ==========================================================================
+       迅雷游戏助手官网 · 原厂深空暗黑机甲色调视觉系统 (Production Preview)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body.xl-prod-body {
+      margin: 0;
+      padding: 0;
+      background-color: #08090f;
+      color: #eef1f8;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .xl-prod-body a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+    .xl-prod-body ul, .xl-prod-body ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .xl-prod-body h1, .xl-prod-body h2, .xl-prod-body h3, .xl-prod-body p {
+      margin: 0;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    /* 手机端预览外框模拟 */
+    .xl-site-root.is-mobile-preview {
+      max-width: 390px;
+      margin: 16px auto 80px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 0 6px #12141f;
+      background: #08090f;
+    }
+
+    .xl-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .is-mobile-preview .xl-container {
+      padding: 0 16px;
+    }
+
+    /* ==================== 顶部导航栏 (1:1 还原截图视觉) ==================== */
+    .xl-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 68px;
+      background: rgba(8, 9, 15, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .xl-header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .xl-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .xl-brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .xl-brand__cn {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+    .xl-brand__en {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3.4px;
+      color: #7d8398;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .xl-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      margin-left: auto;
+      margin-right: 28px;
+    }
+    .xl-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .xl-nav-item {
+      position: relative;
+    }
+    .xl-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 68px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8b92a6;
+      cursor: pointer;
+    }
+    .xl-nav-link:hover {
+      color: #ffffff;
+    }
+    .xl-nav-link[aria-current="page"] {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .xl-nav-link[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #28c5dc;
+      box-shadow: 0 0 10px rgba(40, 197, 220, 0.8);
+    }
+
+    /* 悬浮聚合分类面板：支持点击任一分类立即跳转对应模块并自动收起 */
+    .xl-dropdown {
+      display: none;
+      position: absolute;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 288px;
+      padding-top: 4px;
+      z-index: 120;
+    }
+    .xl-nav-item:not(.dropdown-closed):hover .xl-dropdown,
+    .xl-nav-item.dropdown-open .xl-dropdown {
+      display: block;
+    }
+    .xl-dropdown__box {
+      background: rgba(16, 19, 30, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .xl-dropdown__link {
+      display: block;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #c2c9dc;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+    }
+    .xl-dropdown__link:hover,
+    .xl-dropdown__link.is-active {
+      color: #ffffff;
+      background: rgba(40, 197, 220, 0.16);
+      border-color: rgba(40, 197, 220, 0.45);
+    }
+
+    /* 左下切角暗金属「立即下载 ⇀」按钮 */
+    .xl-btn-chamfer {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(115deg, #11131e 0%, #232738 55%, #464d66 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+      border: 1px solid rgba(175, 186, 218, 0.28);
+      border-radius: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .xl-btn-chamfer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(45deg, rgba(186, 198, 235, 0.85) 48%, transparent 52%);
+      pointer-events: none;
+    }
+    .xl-btn-chamfer:hover {
+      background: linear-gradient(115deg, #181c2c 0%, #2e344b 55%, #57607f 100%);
+      box-shadow: 0 0 20px rgba(40, 197, 220, 0.22);
+    }
+
+    .xl-btn-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 30px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #061017;
+      background: linear-gradient(90deg, #32d2e8 0%, #6be5f5 50%, #28c5dc 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      border-radius: 3px;
+      box-shadow: 0 8px 28px rgba(40, 197, 220, 0.32);
+      cursor: pointer;
+    }
+    .xl-btn-hero:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .xl-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #d6dced;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .xl-btn-ghost:hover {
+      border-color: #28c5dc;
+      color: #ffffff;
+      background: rgba(40, 197, 220, 0.08);
+    }
+
+    .xl-mobile-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .xl-mobile-drawer {
+      display: none;
+      background: #0d0f19;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 16px 18px;
+    }
+    @media (max-width: 860px) {
+      .xl-nav-wrap { display: none; }
+      .xl-mobile-toggle { display: inline-flex; align-items: center; gap: 5px; }
+      .xl-btn-chamfer { padding: 7px 14px; font-size: 12px; }
+    }
+    .is-mobile-preview .xl-nav-wrap { display: none; }
+    .is-mobile-preview .xl-mobile-toggle { display: inline-flex; align-items: center; gap: 5px; }
+    .is-mobile-preview .xl-btn-chamfer { padding: 7px 13px; font-size: 12px; }
+    .is-mobile-preview .xl-brand__cn { font-size: 15px; }
+    .is-mobile-preview .xl-brand__en { font-size: 8px; letter-spacing: 2px; }
+
+    /* ==================== 首屏 Hero 与通用暗黑卡片 ==================== */
+    .xl-hero {
+      position: relative;
+      padding: 64px 0 56px;
+      background:
+        radial-gradient(650px 320px at 75% 35%, rgba(40, 197, 220, 0.13), transparent 70%),
+        radial-gradient(500px 280px at 20% 20%, rgba(120, 92, 255, 0.1), transparent 70%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .xl-hero__grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .xl-hero__grid { grid-template-columns: 1fr; }
+      .xl-hero { padding: 40px 0; }
+    }
+    .is-mobile-preview .xl-hero__grid { grid-template-columns: 1fr; gap: 24px; }
+    .is-mobile-preview .xl-hero { padding: 32px 0; }
+
+    .hero-title .main-title {
+      display: block;
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.18;
+      background: linear-gradient(180deg, #ffffff 30%, #b9c4dc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-title .sub-title {
+      display: block;
+      margin-top: 12px;
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 600;
+      color: #28c5dc;
+      line-height: 1.4;
+    }
+    .is-mobile-preview .hero-title .main-title { font-size: 28px; }
+    .is-mobile-preview .hero-title .sub-title { font-size: 16px; }
+
+    .xl-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+    .xl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #b7c0d8;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .xl-pill--cyan {
+      color: #28c5dc;
+      background: rgba(40, 197, 220, 0.1);
+      border-color: rgba(40, 197, 220, 0.28);
+    }
+
+    .xl-client-mock {
+      background: linear-gradient(160deg, #141826 0%, #0d101a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .xl-switch-on {
+      display: inline-block;
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: #28c5dc;
+      position: relative;
+    }
+    .xl-switch-on::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #08090f;
+    }
+
+    .xl-section {
+      padding: 52px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .is-mobile-preview .xl-section { padding: 32px 0; }
+
+    .xl-card {
+      background: linear-gradient(180deg, rgba(22, 25, 38, 0.9) 0%, rgba(13, 15, 24, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .xl-card--hover:hover {
+      border-color: rgba(40, 197, 220, 0.45);
+      box-shadow: 0 10px 32px rgba(40, 197, 220, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .xl-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .xl-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .xl-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 900px) {
+      .xl-grid-3, .xl-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .xl-grid-2, .xl-grid-3, .xl-grid-4 { grid-template-columns: 1fr; }
+    }
+    .is-mobile-preview .xl-grid-2,
+    .is-mobile-preview .xl-grid-3,
+    .is-mobile-preview .xl-grid-4 {
+      grid-template-columns: 1fr;
+    }
+
+    .xl-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #7d8499;
+      padding: 20px 0 8px;
+    }
+    .xl-breadcrumb a {
+      color: #a4adc4;
+    }
+    .xl-breadcrumb a:hover {
+      color: #28c5dc;
+    }
+
+    .xl-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 15px;
+      border-radius: 7px;
+      font-size: 13px;
+      color: #9da6bd;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+    }
+    .xl-filter-chip:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .xl-filter-chip.is-active,
+    .xl-filter-chip[aria-current="page"] {
+      color: #08090f;
+      font-weight: 700;
+      background: #28c5dc;
+      border-color: #28c5dc;
+    }
+
+    .xl-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .xl-page-link {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #a8b0c5;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+    }
+    .xl-page-link:hover {
+      border-color: #28c5dc;
+      color: #ffffff;
+    }
+    .xl-page-link[aria-current="page"] {
+      background: #28c5dc;
+      border-color: #28c5dc;
+      color: #08090f;
+      font-weight: 700;
+    }
+
+    .xl-article-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .xl-article-grid { grid-template-columns: 1fr; }
+    }
+    .is-mobile-preview .xl-article-grid { grid-template-columns: 1fr; }
+
+    .xl-prose h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 28px 0 12px;
+      padding-left: 12px;
+      border-left: 3px solid #28c5dc;
+    }
+    .xl-prose p {
+      color: #c3cada;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .xl-inline-anchor {
+      color: #28c5dc !important;
+      border-bottom: 1px dashed rgba(40, 197, 220, 0.6);
+      font-weight: 600;
+      padding-bottom: 1px;
+      cursor: pointer;
+    }
+    .xl-inline-anchor:hover {
+      border-bottom-style: solid;
+    }
+
+    /* ==================== 三列静态直链 Footer ==================== */
+    .xl-footer {
+      background: #05060a;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 48px 0 28px;
+      color: #7e8599;
+      font-size: 13px;
+    }
+    .xl-footer__cols {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    @media (max-width: 860px) {
+      .xl-footer__cols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .xl-footer__cols { grid-template-columns: 1fr; }
+    }
+    .is-mobile-preview .xl-footer__cols { grid-template-columns: 1fr; gap: 22px; }
+
+    .xl-footer h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #eef1f8;
+      margin-bottom: 14px;
+    }
+    .xl-footer ul li + li {
+      margin-top: 9px;
+    }
+    .xl-footer a:hover {
+      color: #28c5dc;
+    }
+
+    /* ==================== PC 右下角低打扰官方 Q 群悬浮挂件 ==================== */
+    .xl-qq-float {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .xl-qq-card {
+      width: 276px;
+      background: rgba(16, 19, 30, 0.98);
+      border: 1px solid rgba(40, 197, 220, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+    }
+    .xl-qq-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #161a29 0%, #242b42 100%);
+      border: 1px solid rgba(40, 197, 220, 0.45);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+    .xl-qq-trigger:hover {
+      border-color: #28c5dc;
+      box-shadow: 0 0 20px rgba(40, 197, 220, 0.28);
+    }
+
+    /* ==================== 左下角低调研发预览切换浮条 ==================== */
+    .xl-dev-dock {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 160;
+      background: rgba(12, 14, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      max-width: calc(100vw - 32px);
+    }
+    .xl-dock-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #c5cde0;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .xl-dock-btn:hover { color: #ffffff; border-color: rgba(255,255,255,0.28); }
+    .xl-dock-btn.is-on {
+      background: rgba(40, 197, 220, 0.18);
+      border-color: #28c5dc;
+      color: #28c5dc;
+      font-weight: 700;
+    }
+
+    .xl-source-dialog {
+      width: min(880px, 92vw);
+      max-height: 82vh;
+      background: #0d101a;
+      color: #e2e8f0;
+      border: 1px solid rgba(40, 197, 220, 0.35);
+      border-radius: 12px;
+      padding: 0;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+    }
+    .xl-source-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+    }
+    .xl-toast {
+      position: fixed;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #28c5dc;
+      color: #061017;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(40, 197, 220, 0.4);
+    }
+  </style>
+</head>
+<body class="xl-prod-body">
+
+  <div id="xl-site-root" class="xl-site-root">
+
+    <!-- ==================== 全站公共顶部导航 (SSR / SSG 静态直出 HTML) ==================== -->
+    <header class="xl-header">
+      <div class="xl-container xl-header__inner">
+        <!-- 品牌 Logo -->
+        <a href="/" data-nav-action="home" class="xl-brand" aria-label="迅雷游戏助手首页">
+          <svg width="34" height="32" viewBox="0 0 36 34" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="xl-holo" x1="0" y1="0" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="38%" stop-color="#b9dcff" />
+                <stop offset="70%" stop-color="#f2c6ff" />
+                <stop offset="100%" stop-color="#7ef2ff" />
+              </linearGradient>
+            </defs>
+            <path d="M9.5 4L2 27.5L9.5 31L16.5 14.5L25.5 23.5L14.5 26.5L17 31.5L34 26L21.5 3.5L15 5.5L19.5 13L9.5 4Z" fill="url(#xl-holo)"/>
+          </svg>
+          <span class="xl-brand__text">
+            <span class="xl-brand__cn">迅雷游戏助手</span>
+            <span class="xl-brand__en">XUNLEI GAME</span>
+          </span>
+        </a>
+
+        <!-- PC 桌面端纯静态直出文字频道链接 -->
+        <nav class="xl-nav-wrap" aria-label="主导航">
+          <ul class="xl-nav-list">
+            <li class="xl-nav-item">
+              <a href="/" data-nav-action="home" data-top-key="home" class="xl-nav-link" aria-current="page">首页</a>
+            </li>
+            <li class="xl-nav-item" id="games-dropdown-parent">
+              <a href="/games/" data-game-cat="all" data-top-key="games" class="xl-nav-link">
+                <span>游戏库</span>
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </a>
+              <!-- 悬浮展示 6 大静态品类：点击任意一项立即精准进入该品类游戏库模块 -->
+              <div class="xl-dropdown">
+                <div class="xl-dropdown__box">
+                  <a href="/games/?cat=arpg" data-game-cat="arpg" class="xl-dropdown__link">动作角色 ARPG</a>
+                  <a href="/games/?cat=strategy" data-game-cat="strategy" class="xl-dropdown__link">策略与战棋</a>
+                  <a href="/games/?cat=shooter" data-game-cat="shooter" class="xl-dropdown__link">射击与生存</a>
+                  <a href="/games/?cat=sim" data-game-cat="sim" class="xl-dropdown__link">模拟与经营</a>
+                  <a href="/games/?cat=indie" data-game-cat="indie" class="xl-dropdown__link">独立与肉鸽</a>
+                  <a href="/games/?cat=adventure" data-game-cat="adventure" class="xl-dropdown__link">冒险与解谜</a>
+                </div>
+              </div>
+            </li>
+            <li class="xl-nav-item">
+              <a href="/guides/modifiers/" data-guide-cat="modifiers" data-top-key="modifiers" class="xl-nav-link">修改器指南</a>
+            </li>
+            <li class="xl-nav-item">
+              <a href="/guides/fixes/" data-guide-cat="fixes" data-top-key="fixes" class="xl-nav-link">存档与排障</a>
+            </li>
+            <li class="xl-nav-item">
+              <a href="/#features" data-nav-action="features" data-top-key="features" class="xl-nav-link">功能特性</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- 右侧操作区 -->
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a href="#download-client" class="xl-btn-chamfer trigger-download">
+            <span>立即下载</span>
+            <svg width="15" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+              <path d="M1 7.5H14.5L10.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <button type="button" id="mobile-menu-trigger" class="xl-mobile-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+            <span>☰ 频道</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手机端折叠导航抽屉 -->
+      <nav id="mobile-drawer" class="xl-mobile-drawer" aria-label="移动端主导航">
+        <ul style="display:grid;gap:8px;font-size:14px;">
+          <li><a href="/" data-nav-action="home" style="display:block;padding:9px 12px;border-radius:6px;background:rgba(255,255,255,0.04);">首页</a></li>
+          <li><a href="/games/" data-game-cat="all" style="display:block;padding:9px 12px;border-radius:6px;background:rgba(255,255,255,0.04);">游戏库</a></li>
+          <li><a href="/guides/modifiers/" data-guide-cat="modifiers" style="display:block;padding:9px 12px;border-radius:6px;background:rgba(255,255,255,0.04);">修改器指南</a></li>
+          <li><a href="/guides/fixes/" data-guide-cat="fixes" style="display:block;padding:9px 12px;border-radius:6px;background:rgba(255,255,255,0.04);">存档与排障</a></li>
+          <li><a href="/#features" data-nav-action="features" style="display:block;padding:9px 12px;border-radius:6px;background:rgba(255,255,255,0.04);">功能特性</a></li>
+        </ul>
+        <div style="margin-top:12px;padding:12px;border-radius:8px;background:rgba(40,197,220,0.08);border:1px solid rgba(40,197,220,0.25);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;">
+          <div>
+            <strong style="color:#ffffff;display:block;">官方交流 QQ 群：1029672582</strong>
+            <span style="color:#8b92a6;">修改器催更 / 版本适配反馈 / 存档排障</span>
+          </div>
+          <a href="https://qm.qq.com/q/example" rel="nofollow noopener noreferrer" target="_blank" style="padding:6px 12px;border-radius:6px;background:#28c5dc;color:#061017;font-weight:700;flex-shrink:0;">加群</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==========================================================================
+         PAGE 1: 官网首页 (/)
+         ========================================================================== -->
+    <main id="page-home" class="xl-page-view">
+      <section class="xl-hero">
+        <div class="xl-container xl-hero__grid">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:rgba(40,197,220,0.1);border:1px solid rgba(40,197,220,0.28);color:#28c5dc;font-size:12px;font-weight:600;margin-bottom:18px;">
+              <span>⚡ 智能的游戏管家 · 全新升级</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="main-title">迅雷游戏助手</span>
+              <span class="sub-title">免费PC单机游戏修改器、自动云存档与高速下载工具</span>
+            </h1>
+
+            <p style="margin-top:16px;color:#99a2b8;font-size:15px;max-width:540px;">
+              一键扫描管理本地 Steam / Epic / WeGame 单机游戏库，提供安全纯净的免费单机修改器、换机无缝续玩的多槽位自动云存档备份，以及迅雷内核满速下载体验。
+            </p>
+
+            <div class="xl-badge-row">
+              <span class="xl-pill xl-pill--cyan">✓ 免费单机修改器持续适配</span>
+              <span class="xl-pill">✓ 退出游戏自动云存档</span>
+              <span class="xl-pill">✓ 多槽位防坏档一键回档</span>
+              <span class="xl-pill">✓ 迅雷高速下载引擎</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+              <a href="#download-client" class="xl-btn-hero trigger-download">
+                <span>免费下载 Windows 版</span>
+                <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+                  <path d="M1 7.5H14.5L10.5 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="/games/" data-game-cat="all" class="xl-btn-ghost">浏览游戏库 →</a>
+            </div>
+          </div>
+
+          <!-- 客户端实景交互示意窗 -->
+          <div class="xl-client-mock" aria-label="迅雷游戏助手端内界面示意">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.07);font-size:12px;color:#8b92a6;">
+              <span>⚡ 迅雷游戏助手 · 正在守护单机进程</span>
+              <span style="color:#28c5dc;">● 云存档已就绪</span>
+            </div>
+            <div style="padding:14px 0;display:grid;gap:10px;">
+              <div style="padding:12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                  <div style="font-weight:700;color:#ffffff;">黑神话：悟空 (Steam 最新版)</div>
+                  <div style="font-size:12px;color:#7e8599;">本地存档已自动备份至云端槽位 #03</div>
+                </div>
+                <a href="/games/black-myth-wukong/" data-game-slug="wukong" style="font-size:12px;color:#28c5dc;font-weight:600;">查看专区 →</a>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
+                <div style="padding:10px 12px;border-radius:8px;background:rgba(40,197,220,0.06);border:1px solid rgba(40,197,220,0.2);display:flex;align-items:center;justify-content:space-between;">
+                  <span>F1 · 无限生命 / 气力</span><span class="xl-switch-on"></span>
+                </div>
+                <div style="padding:10px 12px;border-radius:8px;background:rgba(40,197,220,0.06);border:1px solid rgba(40,197,220,0.2);display:flex;align-items:center;justify-content:space-between;">
+                  <span>F2 · 棍势满格 / 无冷却</span><span class="xl-switch-on"></span>
+                </div>
+                <div style="padding:10px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;">
+                  <span>自动防坏档多槽备份</span><span class="xl-switch-on"></span>
+                </div>
+                <div style="padding:10px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;">
+                  <span>后台闲置内存释放</span><span class="xl-switch-on"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五大核心功能模块 -->
+      <section id="features" class="xl-section">
+        <div class="xl-container" style="display:grid;gap:24px;">
+          <div>
+            <span style="font-size:12px;letter-spacing:2px;color:#28c5dc;font-weight:700;text-transform:uppercase;">CORE CAPABILITIES</span>
+            <p style="font-size:24px;font-weight:800;color:#ffffff;margin-top:4px;">专为 PC 单机玩家打造的一站式工具箱</p>
+          </div>
+
+          <div class="xl-grid-2">
+            <section id="intelligence" class="xl-card feature-screen">
+              <div style="font-size:12px;color:#28c5dc;font-family:monospace;margin-bottom:8px;">01 / GAME MANAGEMENT</div>
+              <h2 class="feature-screen__title" style="font-size:19px;font-weight:700;color:#ffffff;margin-bottom:8px;">游戏智能管理：全盘自动扫描与一键唤醒</h2>
+              <p class="feature-screen__desc" style="color:#939cb3;">自动识别本地磁盘中已安装的 Steam、Epic、WeGame 与独立单机游戏，集中展示启动入口与运行状态，告别繁琐文件夹查找。</p>
+            </section>
+
+            <section id="modifiers" class="xl-card feature-screen">
+              <div style="font-size:12px;color:#28c5dc;font-family:monospace;margin-bottom:8px;">02 / FREE MODIFIERS</div>
+              <h2 class="feature-screen__title" style="font-size:19px;font-weight:700;color:#ffffff;margin-bottom:8px;">免费单机修改器：端内支持超千款 PC 游戏</h2>
+              <p class="feature-screen__desc" style="color:#939cb3;">覆盖热门 3A 与经典独立单机且持续扩充列表，紧跟官方补丁热更适配，端内一键安全开启。<a href="/guides/modifiers/" data-guide-cat="modifiers" style="color:#28c5dc;margin-left:6px;">查看修改器指南 →</a></p>
+            </section>
+
+            <section id="about" class="xl-card feature-screen">
+              <div style="font-size:12px;color:#28c5dc;font-family:monospace;margin-bottom:8px;">03 / CLOUD SAVES</div>
+              <h2 class="feature-screen__title" style="font-size:19px;font-weight:700;color:#ffffff;margin-bottom:8px;">自动云存档备份：换机无缝续玩与多槽位回档</h2>
+              <p class="feature-screen__desc" style="color:#939cb3;">每次退出游戏自动将本地存档加密同步至云端，支持关键 BOSS 节点手动锁定历史备份槽位，随时防坏档回退。<a href="/guides/saves/" data-guide-cat="saves" style="color:#28c5dc;margin-left:6px;">云存档与本地路径 →</a></p>
+            </section>
+
+            <section id="asset-backup" class="xl-card feature-screen">
+              <div style="font-size:12px;color:#28c5dc;font-family:monospace;margin-bottom:8px;">04 / CLOUD ASSETS</div>
+              <h2 class="feature-screen__title" style="font-size:19px;font-weight:700;color:#ffffff;margin-bottom:8px;">游戏资产云备份：珍贵安装包云端安全保存</h2>
+              <p class="feature-screen__desc" style="color:#939cb3;">支持将大型单机游戏安装包、常用 MOD 整合包及个人画面配置文件安全转存云端，大幅释放本地固态硬盘空间。<a href="/guides/specs/" data-guide-cat="specs" style="color:#28c5dc;margin-left:6px;">下载空间与配置参考 →</a></p>
+            </section>
+
+            <section id="turbo-download" class="xl-card feature-screen" style="grid-column: 1 / -1;">
+              <div style="font-size:12px;color:#28c5dc;font-family:monospace;margin-bottom:8px;">05 / XUNLEI TURBO &amp; BOOST</div>
+              <h2 class="feature-screen__title" style="font-size:19px;font-weight:700;color:#ffffff;margin-bottom:8px;">迅雷内核高速下载与后台系统性能优化</h2>
+              <p class="feature-screen__desc" style="color:#939cb3;">内置迅雷高速下载引擎满带宽拉取大型游戏资源；游戏运行期间自动清理后台冗余进程与内存占用，保障高帧率稳定畅玩。<a href="/guides/fixes/" data-guide-cat="fixes" style="color:#28c5dc;margin-left:6px;">闪退报错排障指南 →</a></p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 首页直出热门游戏专区与最新指南 -->
+      <section class="xl-section">
+        <div class="xl-container" style="display:grid;gap:24px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <h2 style="font-size:22px;font-weight:800;color:#ffffff;">热门游戏专区</h2>
+            <a href="/games/" data-game-cat="all" style="color:#28c5dc;font-size:13px;font-weight:600;">进入游戏库 →</a>
+          </div>
+
+          <div class="xl-grid-4">
+            <a href="/games/black-myth-wukong/" data-game-slug="wukong" class="xl-card xl-card--hover">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="xl-pill xl-pill--cyan">动作角色 ARPG</span>
+                <span style="font-size:12px;color:#7e8599;">Steam / WeGame</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:700;color:#ffffff;">黑神话：悟空</h3>
+              <p style="font-size:12px;color:#8b92a6;margin-top:6px;">免费修改器 · 自动云存档 · 闪退排障</p>
+            </a>
+
+            <a href="/games/elden-ring/" data-game-slug="elden" class="xl-card xl-card--hover">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="xl-pill xl-pill--cyan">动作角色 ARPG</span>
+                <span style="font-size:12px;color:#7e8599;">Steam</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:700;color:#ffffff;">艾尔登法环：黄金树幽影</h3>
+              <p style="font-size:12px;color:#8b92a6;margin-top:6px;">离线反作弊绕过 · 云存档多槽回档</p>
+            </a>
+
+            <a href="/games/baldurs-gate-3/" data-game-slug="bg3" class="xl-card xl-card--hover">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="xl-pill xl-pill--cyan">策略与战棋</span>
+                <span style="font-size:12px;color:#7e8599;">Steam</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:700;color:#ffffff;">博德之门 3</h3>
+              <p style="font-size:12px;color:#8b92a6;margin-top:6px;">骰子检定修改 · 跨设备云存档同步</p>
+            </a>
+
+            <a href="/games/cyberpunk-2077/" data-game-slug="cyberpunk" class="xl-card xl-card--hover">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="xl-pill xl-pill--cyan">射击与生存</span>
+                <span style="font-size:12px;color:#7e8599;">Steam / Epic</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:700;color:#ffffff;">赛博朋克 2077：往日之影</h3>
+              <p style="font-size:12px;color:#8b92a6;margin-top:6px;">免费修改器 · MOD与本地存档备份</p>
+            </a>
+          </div>
+
+          <div style="margin-top:12px;display:grid;gap:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h2 style="font-size:20px;font-weight:800;color:#ffffff;">最新修改器教程与排障指南</h2>
+              <a href="/guides/" data-guide-cat="all" style="color:#28c5dc;font-size:13px;font-weight:600;">查看全部指南 →</a>
+            </div>
+            <div class="xl-grid-2">
+              <a href="/guides/wukong-modifier.html" data-article-id="wukong-mod" class="xl-card xl-card--hover" style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <span style="font-weight:600;color:#e6eaf3;">《黑神话：悟空》免费修改器开启教程与快捷键不生效排查指南</span>
+                <span style="color:#28c5dc;font-size:12px;flex-shrink:0;">阅读 →</span>
+              </a>
+              <a href="/guides/wukong-save.html" data-article-id="wukong-save" class="xl-card xl-card--hover" style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <span style="font-weight:600;color:#e6eaf3;">《黑神话：悟空》本地存档位置在哪？换电脑云存档无缝继承方法</span>
+                <span style="color:#28c5dc;font-size:12px;flex-shrink:0;">阅读 →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==========================================================================
+         PAGE 2: 游戏库 (/games/) —— 6大品类 + 首字母检索 + 分页全部精准响应
+         ========================================================================== -->
+    <main id="page-games" class="xl-page-view hidden">
+      <div class="xl-container" style="padding-bottom:60px;">
+        <nav class="xl-breadcrumb" aria-label="面包屑导航">
+          <a href="/" data-nav-action="home">首页</a>
+          <span>/</span>
+          <a href="/games/" data-game-cat="all">游戏库</a>
+          <span id="games-crumb-sep" class="hidden">/</span>
+          <span id="games-crumb-sub" class="hidden" style="color:#ffffff;"></span>
+        </nav>
+
+        <div style="margin:10px 0 24px;">
+          <h1 id="games-page-h1" style="font-size:28px;font-weight:800;color:#ffffff;">游戏库</h1>
+          <p id="games-page-desc" style="color:#8b92a6;margin-top:6px;">持续更新适配热门 3A 大作与经典 PC 单机游戏，点击任意游戏卡片即可进入对应专区查看修改器功能、本地存档目录与排障指南。</p>
+        </div>
+
+        <!-- 品类 + 首字母 A-Z + 搜索框 -->
+        <search class="xl-card" style="margin-bottom:24px;display:grid;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;" id="games-cat-bar">
+            <span style="color:#7e8599;font-size:13px;margin-right:4px;">游戏品类：</span>
+            <a href="/games/" data-game-cat="all" class="xl-filter-chip is-active">全部游戏</a>
+            <a href="/games/?cat=arpg" data-game-cat="arpg" class="xl-filter-chip">动作角色 ARPG</a>
+            <a href="/games/?cat=strategy" data-game-cat="strategy" class="xl-filter-chip">策略与战棋</a>
+            <a href="/games/?cat=shooter" data-game-cat="shooter" class="xl-filter-chip">射击与生存</a>
+            <a href="/games/?cat=sim" data-game-cat="sim" class="xl-filter-chip">模拟与经营</a>
+            <a href="/games/?cat=indie" data-game-cat="indie" class="xl-filter-chip">独立与肉鸽</a>
+            <a href="/games/?cat=adventure" data-game-cat="adventure" class="xl-filter-chip">冒险与解谜</a>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;" id="games-letter-bar">
+            <span style="color:#7e8599;font-size:13px;margin-right:4px;">首字母检索：</span>
+            <a href="/games/" data-game-letter="ALL" class="xl-filter-chip is-active" style="padding:3px 10px;">全部</a>
+            <a href="/games/?letter=A" data-game-letter="A" class="xl-filter-chip" style="padding:3px 9px;">A</a>
+            <a href="/games/?letter=B" data-game-letter="B" class="xl-filter-chip" style="padding:3px 9px;">B</a>
+            <a href="/games/?letter=D" data-game-letter="D" class="xl-filter-chip" style="padding:3px 9px;">D</a>
+            <a href="/games/?letter=H" data-game-letter="H" class="xl-filter-chip" style="padding:3px 9px;">H</a>
+            <a href="/games/?letter=Q" data-game-letter="Q" class="xl-filter-chip" style="padding:3px 9px;">Q</a>
+            <a href="/games/?letter=R" data-game-letter="R" class="xl-filter-chip" style="padding:3px 9px;">R</a>
+            <a href="/games/?letter=S" data-game-letter="S" class="xl-filter-chip" style="padding:3px 9px;">S</a>
+            <a href="/games/?letter=W" data-game-letter="W" class="xl-filter-chip" style="padding:3px 9px;">W</a>
+            <a href="/games/?letter=X" data-game-letter="X" class="xl-filter-chip" style="padding:3px 9px;">X</a>
+            <a href="/games/?letter=Z" data-game-letter="Z" class="xl-filter-chip" style="padding:3px 9px;">Z</a>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;">
+            <label for="prod-game-search" class="sr-only">搜索单机游戏名称</label>
+            <input id="prod-game-search" type="search" placeholder="输入游戏名称查找（输入未收录游戏名可预览官方 Q 群催更提示）..." style="flex:1;min-width:220px;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:#090b12;color:#ffffff;font-size:13px;outline:none;" />
+            <button type="button" id="demo-empty-btn" class="xl-btn-ghost" style="padding:8px 14px;font-size:12px;">试搜未收录游戏效果</button>
+            <button type="button" id="reset-search-btn" class="xl-btn-ghost hidden" style="padding:8px 14px;font-size:12px;">恢复全部游戏</button>
+          </div>
+        </search>
+
+        <!-- 搜索空状态兜底：官方 QQ 群承接 -->
+        <div id="prod-empty-state" class="xl-card hidden" style="text-align:center;padding:44px 24px;border-color:rgba(40,197,220,0.35);">
+          <div style="font-size:18px;font-weight:700;color:#ffffff;">暂未在当前游戏库中找到「<span id="prod-empty-kw" style="color:#28c5dc;">血源诅咒 PC</span>」</div>
+          <p style="color:#8b92a6;max-width:520px;margin:10px auto 22px;font-size:13px;">
+            游戏库正持续更新扩充中！修改器催更 / 版本适配反馈 / 存档与排障互助 — 欢迎加入迅雷游戏助手官方 QQ 群：1029672582 提交适配需求。
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <a href="https://qm.qq.com/q/example" rel="nofollow noopener noreferrer" target="_blank" class="xl-btn-hero" style="padding:10px 22px;font-size:13px;">进官方交流群反馈：1029672582</a>
+            <button type="button" class="xl-btn-ghost copy-qq-action" data-qq="1029672582" style="padding:10px 18px;font-size:13px;">复制群号 1029672582</button>
+          </div>
+        </div>
+
+        <!-- 游戏库动态渲染网格 -->
+        <div id="prod-games-grid-wrap">
+          <div id="games-cards-container" class="xl-grid-3"></div>
+
+          <nav class="xl-pagination" aria-label="游戏库分页" id="games-pagination">
+            <a href="/games/" data-game-page="1" aria-current="page" class="xl-page-link">1</a>
+            <a href="/games/page/2/" data-game-page="2" class="xl-page-link">2</a>
+            <a href="/games/page/3/" data-game-page="3" class="xl-page-link">3</a>
+            <a href="/games/page/4/" data-game-page="4" class="xl-page-link">4</a>
+            <span style="color:#5e6578;padding:0 4px;">…</span>
+            <a href="/games/page/2/" data-game-page="next" class="xl-page-link">下一页 →</a>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==========================================================================
+         PAGE 3: 指南分类分页列表 —— 5大分类 Tab 各自独立精准渲染对应内容
+         ========================================================================== -->
+    <main id="page-guides" class="xl-page-view hidden">
+      <div class="xl-container" style="padding-bottom:60px;">
+        <nav class="xl-breadcrumb" aria-label="面包屑导航">
+          <a href="/" data-nav-action="home">首页</a>
+          <span>/</span>
+          <a href="/guides/" data-guide-cat="all">全部指南</a>
+          <span id="guides-crumb-sep">/</span>
+          <span id="guides-crumb-cur" style="color:#ffffff;">修改器指南</span>
+        </nav>
+
+        <div style="margin:10px 0 22px;">
+          <h1 id="guides-h1" style="font-size:28px;font-weight:800;color:#ffffff;">PC 单机游戏修改器使用指南</h1>
+          <p id="guides-desc" style="color:#8b92a6;margin-top:6px;">涵盖热门单机游戏修改器键位说明、安全离线开启步骤与版本补丁适配说明。</p>
+        </div>
+
+        <!-- 5 大独立静态路由分类 Tab：点击哪个文字就精准进入哪个模块 -->
+        <div id="guides-tab-bar" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <a href="/guides/" data-guide-cat="all" class="xl-filter-chip">全部指南</a>
+          <a href="/guides/modifiers/" data-guide-cat="modifiers" class="xl-filter-chip is-active">修改器指南</a>
+          <a href="/guides/saves/" data-guide-cat="saves" class="xl-filter-chip">云存档与本地路径</a>
+          <a href="/guides/fixes/" data-guide-cat="fixes" class="xl-filter-chip">闪退报错排障</a>
+          <a href="/guides/specs/" data-guide-cat="specs" class="xl-filter-chip">下载空间与配置</a>
+        </div>
+
+        <!-- 对应分类的文章列表容器 -->
+        <div id="guides-list-container" style="display:grid;gap:12px;"></div>
+
+        <nav class="xl-pagination" aria-label="指南列表分页" id="guides-pagination">
+          <a href="/guides/modifiers/" data-guide-page="1" aria-current="page" class="xl-page-link">1</a>
+          <a href="/guides/modifiers/page/2/" data-guide-page="2" class="xl-page-link">2</a>
+          <a href="/guides/modifiers/page/3/" data-guide-page="3" class="xl-page-link">3</a>
+          <span style="color:#5e6578;padding:0 4px;">…</span>
+          <a href="/guides/modifiers/page/2/" data-guide-page="next" class="xl-page-link">下一页 →</a>
+        </nav>
+      </div>
+    </main>
+
+    <!-- ==========================================================================
+         PAGE 4: 单款游戏专属枢纽主页 (/games/<slug>/) —— 随点击游戏动态渲染对应专区
+         ========================================================================== -->
+    <main id="page-hub" class="xl-page-view hidden">
+      <div class="xl-container" style="padding-bottom:60px;">
+        <nav class="xl-breadcrumb" aria-label="面包屑导航">
+          <a href="/" data-nav-action="home">首页</a>
+          <span>/</span>
+          <a href="/games/" data-game-cat="all">游戏库</a>
+          <span>/</span>
+          <a href="/games/" id="hub-crumb-cat" data-game-cat="arpg">动作角色 ARPG</a>
+          <span>/</span>
+          <span id="hub-crumb-name" style="color:#ffffff;">黑神话：悟空 专区</span>
+        </nav>
+
+        <section class="xl-card" style="margin-top:10px;padding:28px;background:radial-gradient(500px 220px at 88% 20%, rgba(40,197,220,0.16), transparent 70%), linear-gradient(180deg, #161929 0%, #0e101a 100%);">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;">
+            <div style="max-width:680px;">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <span id="hub-cat-pill" class="xl-pill xl-pill--cyan">动作角色 ARPG</span>
+                <span id="hub-platform-pill" class="xl-pill">Steam / Epic / WeGame 已适配</span>
+              </div>
+              <h1 id="hub-h1" style="font-size:26px;font-weight:800;color:#ffffff;">《黑神话：悟空》修改器、云存档位置与闪退排障专区</h1>
+              <p id="hub-desc" style="color:#99a2b8;margin-top:8px;">迅雷游戏助手已原生支持《黑神话：悟空》免费单机修改器、退出自动云存档多槽备份与着色器编译闪退修复方案。</p>
+            </div>
+            <a href="#download-client" class="xl-btn-hero trigger-download">
+              <span>下载助手一键启用</span>
+              <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+                <path d="M1 7.5H14.5L10.5 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="xl-grid-3" style="margin-top:24px;">
+            <div style="padding:14px 16px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+              <div style="font-size:12px;color:#7e8599;">热门支持修改能力</div>
+              <div id="hub-mods-text" style="font-weight:700;color:#ffffff;margin-top:4px;">无限生命 / 无限法力 / 棍势满格 / 定身无冷却</div>
+            </div>
+            <div style="padding:14px 16px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12px;color:#7e8599;">默认本地存档路径</span>
+                <button type="button" id="hub-copy-path-btn" class="copy-path-btn" data-path="Steam\steamapps\common\BlackMythWukong\b1\Saved\SaveGames\" style="background:none;border:0;color:#28c5dc;font-size:12px;cursor:pointer;">复制路径</button>
+              </div>
+              <code id="hub-save-path" style="display:block;font-size:12px;color:#d6dced;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">...\BlackMythWukong\b1\Saved\SaveGames\</code>
+            </div>
+            <div style="padding:14px 16px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
+              <div style="font-size:12px;color:#7e8599;">补丁兼容与玩家互助</div>
+              <div style="font-weight:700;color:#28c5dc;margin-top:4px;">已兼容最新补丁 · 官方Q群 1029672582</div>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-top:36px;display:grid;gap:16px;">
+          <h2 id="hub-guides-heading" style="font-size:20px;font-weight:800;color:#ffffff;">《黑神话：悟空》全部实用指南</h2>
+          <div id="hub-guides-grid" class="xl-grid-2"></div>
+        </section>
+
+        <section style="margin-top:36px;display:grid;gap:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <h2 style="font-size:18px;font-weight:800;color:#ffffff;">同类热门游戏专区推荐</h2>
+            <a href="/games/" data-game-cat="all" style="font-size:13px;color:#28c5dc;">进入游戏库 →</a>
+          </div>
+          <div id="hub-related-games" class="xl-grid-4"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==========================================================================
+         PAGE 5: 文章详情页 (/guides/*.html) —— 随点击文章精准展示对应正文与内链
+         ========================================================================== -->
+    <main id="page-article" class="xl-page-view hidden">
+      <div class="xl-container" style="padding-bottom:60px;">
+        <nav class="xl-breadcrumb" aria-label="面包屑导航">
+          <a href="/" data-nav-action="home">首页</a>
+          <span>&gt;</span>
+          <a href="/games/" data-game-cat="all">游戏库</a>
+          <span>&gt;</span>
+          <a href="/games/black-myth-wukong/" id="art-crumb-game" data-game-slug="wukong">《黑神话：悟空》专区</a>
+          <span>&gt;</span>
+          <a href="/guides/modifiers/" id="art-crumb-cat" data-guide-cat="modifiers">修改器指南</a>
+        </nav>
+
+        <div class="xl-article-grid" style="margin-top:12px;">
+          <article class="xl-card" style="padding:30px;">
+            <header style="padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08);">
+              <h1 id="art-h1" style="font-size:24px;font-weight:800;color:#ffffff;line-height:1.35;">《黑神话：悟空》免费修改器开启教程与快捷键不生效排查指南</h1>
+              <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:12px;color:#7e8599;">
+                <span>所属游戏专区：<a href="/games/black-myth-wukong/" id="art-meta-game" data-game-slug="wukong" style="color:#28c5dc;">黑神话：悟空</a></span>
+                <span>所属分类：<a href="/guides/modifiers/" id="art-meta-cat" data-guide-cat="modifiers" style="color:#a4adc4;">修改器指南</a></span>
+                <span>更新时间：<time id="art-meta-date" datetime="2026-12-03">2026-12-03</time></span>
+              </div>
+            </header>
+
+            <!-- 动态文章正文 -->
+            <div id="art-prose-body" class="xl-prose"></div>
+
+            <!-- 文末双按钮 CTA -->
+            <section style="margin-top:32px;padding:24px;border-radius:12px;background:linear-gradient(135deg, rgba(40,197,220,0.12) 0%, rgba(22,26,42,0.95) 100%);border:1px solid rgba(40,197,220,0.35);">
+              <h3 id="art-cta-title" style="font-size:17px;font-weight:800;color:#ffffff;">一键开启《黑神话：悟空》免费修改器与自动云存档</h3>
+              <p style="font-size:13px;color:#9da6bd;margin:6px 0 18px;">
+                修改器催更 / 版本适配反馈 / 存档与排障互助 — 迅雷游戏助手官方 QQ 群：<strong style="color:#ffffff;">1029672582</strong>
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                <a href="#download-client" class="xl-btn-hero trigger-download" style="padding:10px 24px;font-size:14px;">
+                  <span>立即下载迅雷游戏助手</span>
+                  <svg width="15" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+                    <path d="M1 7.5H14.5L10.5 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a href="https://qm.qq.com/q/example" rel="nofollow noopener noreferrer" target="_blank" class="xl-btn-ghost" style="padding:10px 18px;font-size:13px;">
+                  游戏更新催更 / 进官方 QQ 群 1029672582
+                </a>
+              </div>
+            </section>
+
+            <!-- 同款游戏相关指南 -->
+            <section style="margin-top:32px;padding-top:26px;border-top:1px solid rgba(255,255,255,0.08);">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                <h2 style="font-size:17px;font-weight:800;color:#ffffff;">同款游戏相关指南</h2>
+                <a href="/games/black-myth-wukong/" id="art-back-hub" data-game-slug="wukong" style="font-size:13px;color:#28c5dc;font-weight:600;">进入《黑神话：悟空》专区主页 →</a>
+              </div>
+              <ul id="art-related-guides" class="xl-grid-2" style="font-size:13px;"></ul>
+            </section>
+
+            <!-- 同类热门游戏推荐 -->
+            <section style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                <h2 style="font-size:17px;font-weight:800;color:#ffffff;">同类热门游戏推荐</h2>
+                <a href="/games/" data-game-cat="all" style="font-size:13px;color:#28c5dc;">浏览游戏库 →</a>
+              </div>
+              <div id="art-related-games" class="xl-grid-4"></div>
+            </section>
+          </article>
+
+          <aside style="position:sticky;top:88px;display:grid;gap:16px;" aria-label="本文目录与专区入口">
+            <div class="xl-card" style="padding:18px;">
+              <div style="font-weight:700;color:#ffffff;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:10px;">本文目录</div>
+              <ul id="art-toc-list" style="display:grid;gap:8px;font-size:13px;color:#8b92a6;"></ul>
+            </div>
+
+            <div class="xl-card" style="padding:18px;">
+              <div style="font-size:12px;color:#28c5dc;font-weight:700;">所属游戏专区</div>
+              <div id="art-side-game-name" style="font-size:16px;font-weight:800;color:#ffffff;margin-top:4px;">黑神话：悟空</div>
+              <p style="font-size:12px;color:#8b92a6;margin:6px 0 12px;">查看该游戏全部修改器键位、存档目录与排障合集</p>
+              <a href="/games/black-myth-wukong/" id="art-side-hub-btn" data-game-slug="wukong" class="xl-btn-ghost" style="width:100%;padding:8px 12px;font-size:12px;">进入游戏专区 →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==========================================================================
+         PAGE 6: 全站 HTML 索引地图 (/sitemap.html)
+         ========================================================================== -->
+    <main id="page-sitemap" class="xl-page-view hidden">
+      <div class="xl-container" style="padding-bottom:60px;">
+        <nav class="xl-breadcrumb" aria-label="面包屑导航">
+          <a href="/" data-nav-action="home">首页</a>
+          <span>/</span>
+          <span style="color:#ffffff;">全站索引地图</span>
+        </nav>
+
+        <div style="margin:10px 0 24px;">
+          <h1 style="font-size:26px;font-weight:800;color:#ffffff;">迅雷游戏助手 · 全站频道与专区索引地图</h1>
+          <p style="color:#8b92a6;margin-top:6px;">汇总核心功能频道、五大指南分类与全部游戏专区直链，点击任意条目直接进入对应模块。</p>
+        </div>
+
+        <div class="xl-grid-2">
+          <section class="xl-card">
+            <h2 style="font-size:17px;font-weight:700;color:#ffffff;margin-bottom:12px;">核心频道与指南分类</h2>
+            <ul style="display:grid;gap:9px;color:#a4adc4;font-size:13px;">
+              <li><a href="/" data-nav-action="home">迅雷游戏助手官网首页 (/)</a></li>
+              <li><a href="/games/" data-game-cat="all">游戏库总览 (/games/)</a></li>
+              <li><a href="/guides/" data-guide-cat="all">全部实用指南 (/guides/)</a></li>
+              <li><a href="/guides/modifiers/" data-guide-cat="modifiers">PC 单机游戏修改器使用指南 (/guides/modifiers/)</a></li>
+              <li><a href="/guides/saves/" data-guide-cat="saves">云存档与本地路径查询教程 (/guides/saves/)</a></li>
+              <li><a href="/guides/fixes/" data-guide-cat="fixes">游戏启动闪退、黑屏与报错排障 (/guides/fixes/)</a></li>
+              <li><a href="/guides/specs/" data-guide-cat="specs">下载空间与硬件配置参考 (/guides/specs/)</a></li>
+            </ul>
+          </section>
+
+          <section class="xl-card">
+            <h2 style="font-size:17px;font-weight:700;color:#ffffff;margin-bottom:12px;">游戏库六大品类直达</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+              <a href="/games/?cat=arpg" data-game-cat="arpg" class="xl-filter-chip">动作角色 ARPG</a>
+              <a href="/games/?cat=strategy" data-game-cat="strategy" class="xl-filter-chip">策略与战棋</a>
+              <a href="/games/?cat=shooter" data-game-cat="shooter" class="xl-filter-chip">射击与生存</a>
+              <a href="/games/?cat=sim" data-game-cat="sim" class="xl-filter-chip">模拟与经营</a>
+              <a href="/games/?cat=indie" data-game-cat="indie" class="xl-filter-chip">独立与肉鸽</a>
+              <a href="/games/?cat=adventure" data-game-cat="adventure" class="xl-filter-chip">冒险与解谜</a>
+            </div>
+            <h3 style="font-size:15px;font-weight:700;color:#ffffff;margin-bottom:10px;">热门单游戏专区直链</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="/games/black-myth-wukong/" data-game-slug="wukong" class="xl-filter-chip">黑神话：悟空</a>
+              <a href="/games/elden-ring/" data-game-slug="elden" class="xl-filter-chip">艾尔登法环</a>
+              <a href="/games/baldurs-gate-3/" data-game-slug="bg3" class="xl-filter-chip">博德之门 3</a>
+              <a href="/games/cyberpunk-2077/" data-game-slug="cyberpunk" class="xl-filter-chip">赛博朋克 2077</a>
+              <a href="/games/stardew-valley/" data-game-slug="stardew" class="xl-filter-chip">星露谷物语</a>
+              <a href="/games/hades-2/" data-game-slug="hades2" class="xl-filter-chip">哈迪斯 2</a>
+              <a href="/games/red-dead-redemption-2/" data-game-slug="rdr2" class="xl-filter-chip">荒野大镖客 2</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 全站公共页脚 Footer ==================== -->
+    <footer class="xl-footer">
+      <div class="xl-container">
+        <div class="xl-footer__cols">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+              <span style="font-size:17px;font-weight:800;color:#ffffff;">迅雷游戏助手</span>
+            </div>
+            <p style="line-height:1.7;color:#737b90;">
+              免费 PC 单机游戏修改器、自动云存档备份与迅雷高速下载管家，守护每一份珍贵的单机游戏进度。
+            </p>
+          </div>
+
+          <!-- 第 1 列：热门游戏专区直链 -->
+          <div>
+            <h3>热门游戏专区</h3>
+            <ul>
+              <li><a href="/games/black-myth-wukong/" data-game-slug="wukong">黑神话：悟空 专区</a></li>
+              <li><a href="/games/elden-ring/" data-game-slug="elden">艾尔登法环 专区</a></li>
+              <li><a href="/games/baldurs-gate-3/" data-game-slug="bg3">博德之门 3 专区</a></li>
+              <li><a href="/games/cyberpunk-2077/" data-game-slug="cyberpunk">赛博朋克 2077 专区</a></li>
+              <li><a href="/games/" data-game-cat="all" style="color:#28c5dc;">浏览全部游戏库 →</a></li>
+            </ul>
+          </div>
+
+          <!-- 第 2 列：高频指南分类直链（点击精准进入各自对应的指南 Tab 模块） -->
+          <div>
+            <h3>实用指南分类</h3>
+            <ul>
+              <li><a href="/guides/modifiers/" data-guide-cat="modifiers">修改器指南</a></li>
+              <li><a href="/guides/saves/" data-guide-cat="saves">云存档与本地路径</a></li>
+              <li><a href="/guides/fixes/" data-guide-cat="fixes">闪退报错排障</a></li>
+              <li><a href="/guides/specs/" data-guide-cat="specs">下载空间与配置</a></li>
+            </ul>
+          </div>
+
+          <!-- 第 3 列：站点地图与官方玩家群 -->
+          <div>
+            <h3>网站索引与玩家互助</h3>
+            <ul>
+              <li><a href="/sitemap.html" data-nav-action="sitemap">全站 HTML 索引地图</a></li>
+              <li>
+                <span>官方交流群：</span>
+                <a href="https://qm.qq.com/q/example" rel="nofollow noopener noreferrer" target="_blank" style="color:#28c5dc;font-family:monospace;">1029672582</a>
+              </li>
+              <li style="font-size:12px;color:#656c80;">修改器催更 / 版本适配反馈 / 存档与排障互助</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:#5c6375;font-size:12px;">
+          <span>Copyright © 深圳市迅雷网络技术有限公司 版权所有 · 粤ICP备B2-20050219号</span>
+          <div style="display:flex;gap:18px;">
+            <a href="#terms" class="legal-link" data-legal="用户协议">用户协议</a>
+            <a href="#privacy" class="legal-link" data-legal="隐私政策">隐私政策</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== PC 右下角低打扰官方 QQ 群悬浮挂件 ==================== -->
+  <aside id="pc-qq-float" class="xl-qq-float" aria-label="官方QQ交流群">
+    <div id="qq-float-card" class="xl-qq-card hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong style="color:#ffffff;font-size:14px;">迅雷游戏助手 · 官方交流群</strong>
+        <button type="button" id="qq-card-close" style="background:none;border:0;color:#7e8599;cursor:pointer;font-size:14px;">✕</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);">
+        <svg width="64" height="64" viewBox="0 0 64 64" style="background:#ffffff;padding:5px;border-radius:6px;flex-shrink:0;" role="img" aria-label="官方QQ群活码二维码">
+          <rect x="4" y="4" width="18" height="18" fill="#08090f"/>
+          <rect x="7" y="7" width="12" height="12" fill="#ffffff"/>
+          <rect x="10" y="10" width="6" height="6" fill="#08090f"/>
+          <rect x="42" y="4" width="18" height="18" fill="#08090f"/>
+          <rect x="45" y="7" width="12" height="12" fill="#ffffff"/>
+          <rect x="48" y="10" width="6" height="6" fill="#08090f"/>
+          <rect x="4" y="42" width="18" height="18" fill="#08090f"/>
+          <rect x="7" y="45" width="12" height="12" fill="#ffffff"/>
+          <rect x="10" y="48" width="6" height="6" fill="#08090f"/>
+          <rect x="26" y="8" width="6" height="6" fill="#08090f"/>
+          <rect x="26" y="20" width="10" height="6" fill="#08090f"/>
+          <rect x="10" y="28" width="12" height="6" fill="#08090f"/>
+          <rect x="28" y="30" width="8" height="8" fill="#28c5dc"/>
+          <rect x="42" y="28" width="14" height="6" fill="#08090f"/>
+          <rect x="28" y="44" width="12" height="6" fill="#08090f"/>
+          <rect x="44" y="44" width="14" height="14" fill="#08090f"/>
+          <rect x="48" y="48" width="6" height="6" fill="#ffffff"/>
+        </svg>
+        <div style="min-width:0;">
+          <div style="font-size:12px;color:#8b92a6;">扫码或搜索群号加入</div>
+          <div style="font-size:16px;font-weight:800;color:#28c5dc;font-family:monospace;margin:2px 0 6px;">1029672582</div>
+          <button type="button" class="copy-qq-action" data-qq="1029672582" style="padding:4px 10px;border-radius:4px;border:0;background:#28c5dc;color:#061017;font-size:12px;font-weight:700;cursor:pointer;">一键复制群号</button>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#8b92a6;margin:10px 0;">
+        修改器催更 / 版本适配反馈 / 存档与排障互助
+      </p>
+      <a href="https://qm.qq.com/q/example" rel="nofollow noopener noreferrer" target="_blank" style="display:block;text-align:center;padding:7px;border-radius:6px;background:rgba(255,255,255,0.06);color:#eef1f8;font-size:12px;font-weight:600;">网页一键唤起 QQ 加群 →</a>
+    </div>
+
+    <button type="button" id="qq-float-btn" class="xl-qq-trigger" aria-expanded="false" aria-controls="qq-float-card">
+      <span style="width:8px;height:8px;border-radius:50%;background:#28c5dc;"></span>
+      <span>官方Q群</span>
+    </button>
+  </aside>
+
+  <!-- ==================== 左下角低调研发预览切换工具条 ==================== -->
+  <div class="xl-dev-dock" role="region" aria-label="研发上线预览切换器">
+    <span style="color:#28c5dc;font-weight:700;padding:0 4px;">🛠️ 上线预览切换：</span>
+    <button type="button" class="xl-dock-btn is-on" data-dock-key="home" data-nav-action="home">首页 /</button>
+    <button type="button" class="xl-dock-btn" data-dock-key="games" data-game-cat="all">游戏库 /games/</button>
+    <button type="button" class="xl-dock-btn" data-dock-key="guides" data-guide-cat="modifiers">指南列表 /guides/</button>
+    <button type="button" class="xl-dock-btn" data-dock-key="hub" data-game-slug="wukong">单游戏专区</button>
+    <button type="button" class="xl-dock-btn" data-dock-key="article" data-article-id="wukong-mod">文章详情页</button>
+    <button type="button" class="xl-dock-btn" data-dock-key="sitemap" data-nav-action="sitemap">地图 /sitemap.html</button>
+    <span style="color:#3b4154;">|</span>
+    <button type="button" id="dock-vp-toggle" class="xl-dock-btn">📱 切手机端</button>
+    <button type="button" id="dock-view-source" class="xl-dock-btn" style="color:#28c5dc;border-color:rgba(40,197,220,0.35);">&lt;/&gt; 查看当前页 HTML 源码</button>
+  </div>
+
+  <!-- 源码查看弹窗 -->
+  <dialog id="source-modal" class="xl-source-dialog">
+    <div style="padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;background:#121522;">
+      <strong id="source-modal-title" style="font-size:14px;color:#ffffff;">当前页面上线 HTML 结构源码</strong>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="copy-source-btn" class="xl-dock-btn" style="color:#28c5dc;border-color:#28c5dc;">复制当前页 HTML</button>
+        <form method="dialog" style="margin:0;"><button class="xl-dock-btn">关闭 ✕</button></form>
+      </div>
+    </div>
+    <pre id="source-code-box" tabindex="0" style="margin:0;padding:18px;overflow:auto;max-height:calc(82vh - 60px);font-size:12px;line-height:1.6;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;"></pre>
+  </dialog>
+
+  <div id="xl-toast" class="xl-toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      /* ========================================================================
+         1. 全站真实业务结构化数据池（确保点击任意品类/Tab/游戏/文章均精准对应！）
+         ======================================================================== */
+      const GAME_CATEGORIES = {
+        all: {
+          name: '全部游戏',
+          h1: '游戏库',
+          desc: '持续更新适配热门 3A 大作与经典 PC 单机游戏，点击任意游戏卡片即可查看专属修改器功能、本地存档目录与排障指南。'
+        },
+        arpg: {
+          name: '动作角色 ARPG',
+          h1: '动作角色 ARPG · 游戏库',
+          desc: '涵盖魂系动作、国产武侠与大型开放世界动作角色扮演单机游戏，支持生命精力修改与 BOSS 战前多槽位自动云存档备份。'
+        },
+        strategy: {
+          name: '策略与战棋',
+          h1: '策略与战棋 · 游戏库',
+          desc: '涵盖 CRPG 回合战棋、4X 历史大战略与即时战术单机游戏，支持资源回合辅助与长线战役云存档防坏档守护。'
+        },
+        shooter: {
+          name: '射击与生存',
+          h1: '射击与生存 · 游戏库',
+          desc: '涵盖第一人称射击、末日废土生存与战术潜行单机大作，支持弹药护甲辅助、本地存档同步与高帧率内存优化。'
+        },
+        sim: {
+          name: '模拟与经营',
+          h1: '模拟与经营 · 游戏库',
+          desc: '涵盖农场经营、城市建造、工厂自动化与沙盒模拟单机游戏，支持金币倍率调整与百小时大档云端安全备份。'
+        },
+        indie: {
+          name: '独立与肉鸽',
+          h1: '独立与肉鸽 · 游戏库',
+          desc: '涵盖动作肉鸽、卡牌构筑与高口碑精品独立单机游戏，支持局内构筑测试与全收集存档多设备无缝继承。'
+        },
+        adventure: {
+          name: '冒险与解谜',
+          h1: '冒险与解谜 · 游戏库',
+          desc: '涵盖剧情叙事冒险、箱庭解谜与西部开放世界单机佳作，支持关键剧情分支存档锁定与报错闪退快速排障。'
+        }
+      };
+
+      const GAMES_DATA = [
+        {
+          slug: 'wukong',
+          name: '黑神话：悟空',
+          cat: 'arpg',
+          letter: 'H',
+          platform: 'Steam / Epic / WeGame 已适配',
+          summary: '自动云存档备份 · 多槽位防坏档 · 着色器闪退修复',
+          mods: '无限生命 / 无限法力 / 棍势满格 / 定身术无冷却',
+          savePath: 'Steam\\steamapps\\common\\BlackMythWukong\\b1\\Saved\\SaveGames\\'
+        },
+        {
+          slug: 'elden',
+          name: '艾尔登法环：黄金树幽影',
+          cat: 'arpg',
+          letter: 'A',
+          platform: 'Steam 已适配',
+          summary: '一键离线启动 · 自动云存档同步 · 帧率优化指南',
+          mods: '无限生命 / 无限专注力 / 精力满格 / 卢恩获取倍率',
+          savePath: 'C:\\Users\\%USERNAME%\\AppData\\Roaming\\EldenRing\\'
+        },
+        {
+          slug: 'sekiro',
+          name: '只狼：影逝二度',
+          cat: 'arpg',
+          letter: 'Z',
+          platform: 'Steam 已适配',
+          summary: '架势条与生命锁定 · 多周目云存档回档 · 帧率解锁',
+          mods: '无限生命 / 架势槽不涨 / 无限纸人 / 一击破防',
+          savePath: 'C:\\Users\\%USERNAME%\\AppData\\Roaming\\Sekiro\\'
+        },
+        {
+          slug: 'bg3',
+          name: '博德之门 3',
+          cat: 'strategy',
+          letter: 'B',
+          platform: 'Steam 已适配',
+          summary: '负重与骰子检定辅助 · 跨设备云存档 · MOD排障教程',
+          mods: '骰子检定必成功 / 无限行动点 / 无限法术位 / 零负重',
+          savePath: 'C:\\Users\\%USERNAME%\\AppData\\Local\\Larian Studios\\Baldur\'s Gate 3\\PlayerProfiles\\Public\\Savegames\\'
+        },
+        {
+          slug: 'civ6',
+          name: '文明 6 (Civilization VI)',
+          cat: 'strategy',
+          letter: 'W',
+          platform: 'Steam / Epic 已适配',
+          summary: '一回合科技市政建造 · 金币信仰修改 · 大地图存档备份',
+          mods: '金币无限 / 影响力无限 / 一回合完成建造与科研 / 单位无限移动',
+          savePath: 'Documents\\My Games\\Sid Meier\'s Civilization VI\\Saves\\Single\\'
+        },
+        {
+          slug: 'tw3k',
+          name: '全面战争：三国',
+          cat: 'strategy',
+          letter: 'Q',
+          platform: 'Steam 已适配',
+          summary: '国库粮草辅助 · 武将技能无冷却 · 战役存档多槽管理',
+          mods: '国库充盈 / 公共秩序满值 / 一回合改革 / 军队补员满额',
+          savePath: 'C:\\Users\\%USERNAME%\\AppData\\Roaming\\The Creative Assembly\\ThreeKingdoms\\save_games\\'
+        },
+        {
+          slug: 'cyberpunk',
+          name: '赛博朋克 2077：往日之影',
+          cat: 'shooter',
+          letter: 'S',
+          platform: 'Steam / Epic 已适配',
+          summary: '属性专长点与义体容量修改 · 自动云存档 · 崩溃排障',
+          mods: '无限生命 / 弹药免装填 / 义体容量上限解锁 / 欧金无限',
+          savePath: 'C:\\Users\\%USERNAME%\\Saved Games\\CD Projekt Red\\Cyberpunk 2077\\'
+        },
+        {
+          slug: 're4',
+          name: '生化危机 4 重制版',
+          cat: 'shooter',
+          letter: 'S',
+          platform: 'Steam 已适配',
+          summary: '无限弹药与小刀耐久 · 专家S+节点存档备份 · 显存优化',
+          mods: '生命锁定 / 小刀无限耐久 / 武器免装填 / 宝石尖晶石调整',
+          savePath: 'Steam\\userdata\\<用户ID>\\2050650\\remote\\win64_save\\'
+        },
+        {
+          slug: 'sons',
+          name: '森林之子 (Sons Of The Forest)',
+          cat: 'shooter',
+          letter: 'S',
+          platform: 'Steam 已适配',
+          summary: '单机建造免材料 · 饱食度水分锁定 · 本地世界存档云备份',
+          mods: '无敌模式 / 无限体力 / 一键快速建造 / 原木材料不减',
+          savePath: 'C:\\Users\\%USERNAME%\\AppData\\LocalLow\\Endnight\\SonsOfTheForest\\Saves\\'
+        },
+        {
+          slug: 'stardew',
+          name: '星露谷物语 (Stardew Valley)',
+          cat: 'sim',
+          letter: 'X',
+          platform: 'Steam / WeGame 已适配',
+          summary: '体力浇水自动化 · 农场存档跨设备云同步 · MOD兼容保护',
+          mods: '无限体力 / 时间暂停调节 / 自动浇水 / 物品数量锁定',
+          savePath: 'C:\\Users\\%USERNAME%\\AppData\\Roaming\\StardewValley\\Saves\\'
+        },
+        {
+          slug: 'dyson',
+          name: '戴森球计划',
+          cat: 'sim',
+          letter: 'D',
+          platform: 'Steam / WeGame 已适配',
+          summary: '机甲能量无限 · 星区巨型存档自动云备份 · 后期帧率优化',
+          mods: '机甲核心能量无限 / 手工制造秒完成 / 无人机速度提升 / 矩阵研究加速',
+          savePath: 'Documents\\Dyson Sphere Program\\Save\\'
+        },
+        {
+          slug: 'hades2',
+          name: '哈迪斯 2 (Hades II)',
+          cat: 'indie',
+          letter: 'H',
+          platform: 'Steam 已适配',
+          summary: '神力法阵无消耗 · 祝福构筑测试 · 全解锁进度云备份',
+          mods: '无限生命 / 法力值不减 / 冲刺无冷却 / 灰烬材料倍率',
+          savePath: 'C:\\Users\\%USERNAME%\\Saved Games\\Hades II\\'
+        },
+        {
+          slug: 'deadcells',
+          name: '死亡细胞 (Dead Cells)',
+          cat: 'indie',
+          letter: 'S',
+          platform: 'Steam 已适配',
+          summary: '多细胞难度练习辅助 · 全图纸存档云端同步 · 流畅帧率守护',
+          mods: '生命锁定 / 技能无冷却 / 无限多段跳 / 细胞掉落倍率',
+          savePath: 'Steam\\userdata\\<用户ID>\\588650\\remote\\'
+        },
+        {
+          slug: 'rdr2',
+          name: '荒野大镖客：救赎 2',
+          cat: 'adventure',
+          letter: 'H',
+          platform: 'Steam / Epic / R星平台 已适配',
+          summary: '死神之眼无限 · 章节节点存档云备份 · ERR_GFX显存报错修复',
+          mods: '无限生命 / 死神之眼不减 / 马匹体力无限 / 金条资金调整',
+          savePath: 'Documents\\Rockstar Games\\Red Dead Redemption 2\\Profiles\\'
+        },
+        {
+          slug: 'hogwarts',
+          name: '霍格沃茨之遗',
+          cat: 'adventure',
+          letter: 'H',
+          platform: 'Steam / Epic 已适配',
+          summary: '古代魔法满格 · 咒语无冷却 · 着色器卡顿与存档继承指南',
+          mods: '咒语零冷却 / 古代魔法能量满格 / 隐身潜行 / 魔药材料不减',
+          savePath: 'C:\\Users\\%USERNAME%\\AppData\\Local\\Hogwarts Legacy\\Saved\\SaveGames\\'
+        }
+      ];
+
+      const GUIDE_CATEGORIES = {
+        all: {
+          name: '全部指南',
+          routeUrl: '/guides/',
+          h1: 'PC 单机游戏全部实用指南',
+          desc: '汇总单机修改器开启教程、本地存档路径查询与云备份、启动闪退报错排障及下载配置优化全量指南。'
+        },
+        modifiers: {
+          name: '修改器指南',
+          routeUrl: '/guides/modifiers/',
+          h1: 'PC 单机游戏修改器使用指南',
+          desc: '详解各款单机游戏修改器开启步骤、功能键位说明、安全离线反作弊绕过及游戏更新补丁后不生效排查方法。'
+        },
+        saves: {
+          name: '云存档与本地路径',
+          routeUrl: '/guides/saves/',
+          h1: '游戏云存档备份与本地存档路径查询',
+          desc: '快速定位 Steam / Epic / WeGame 各单机游戏本地 SaveGames 存档文件夹位置，开启换机自动云同步与防坏档多槽位回档。'
+        },
+        fixes: {
+          name: '闪退报错排障',
+          routeUrl: '/guides/fixes/',
+          h1: 'PC 单机游戏启动闪退、黑屏与报错排障指南',
+          desc: '针对着色器编译崩溃、Out of video memory 显存不足、DX12 报错弹窗、运行库缺失与帧率骤降提供一步步排障方案。'
+        },
+        specs: {
+          name: '下载空间与配置',
+          routeUrl: '/guides/specs/',
+          h1: '单机游戏下载解压空间与硬件配置参考',
+          desc: '整理各大型 3A 单机所需固态硬盘解压预留空间、最低与推荐显卡配置要求，以及高帧率画面参数优化建议。'
+        }
+      };
+
+      const ARTICLES_DATA = [
+        {
+          id: 'wukong-mod',
+          gameSlug: 'wukong',
+          cat: 'modifiers',
+          date: '2026-12-03',
+          title: '《黑神话：悟空》免费修改器开启教程与快捷键不生效排查指南',
+          excerpt: '详细介绍迅雷游戏助手内《黑神话：悟空》无限生命、无限法力、棍势满格等单机修改开启步骤及更新补丁后的排查方法。'
+        },
+        {
+          id: 'elden-mod',
+          gameSlug: 'elden',
+          cat: 'modifiers',
+          date: '2026-12-03',
+          title: '《艾尔登法环》如何安全绕过 EAC 离线开启单机修改器与黄金树幽影数值调整',
+          excerpt: '端内一键自动切换离线模式启动，不影响 Steam 联机账号安全，畅享卢恩倍率、专注力与精力无限。'
+        },
+        {
+          id: 'bg3-mod',
+          gameSlug: 'bg3',
+          cat: 'modifiers',
+          date: '2026-12-02',
+          title: '《博德之门3》最新补丁修改器适配说明：骰子检定必成功与无限行动点开启方法',
+          excerpt: '针对荣誉模式单机体验痛点，详解负重清零、法术位无限与检定辅助快捷键操作说明。'
+        },
+        {
+          id: 'wukong-save',
+          gameSlug: 'wukong',
+          cat: 'saves',
+          date: '2026-12-03',
+          title: '《黑神话：悟空》本地存档位置在哪？换电脑自动云存档继承与坏档回退教程',
+          excerpt: '一键定位 b1\\Saved\\SaveGames 存档目录，开启退出游戏自动云端多槽位备份，隐藏结局错漏随时回退。'
+        },
+        {
+          id: 'bg3-save',
+          gameSlug: 'bg3',
+          cat: 'saves',
+          date: '2026-12-02',
+          title: '《博德之门3》AppData 本地存档目录在哪？解决 Steam 云同步卡慢与跨机续玩',
+          excerpt: '详解 Larian Studios 本地 PlayerProfiles 存档路径清理与迅雷游戏助手加密云备份同步方案。'
+        },
+        {
+          id: 'stardew-save',
+          gameSlug: 'stardew',
+          cat: 'saves',
+          date: '2026-12-01',
+          title: '《星露谷物语》农场本地存档文件夹位置查询与家里/公司电脑无缝云存档同步',
+          excerpt: '快速找到 Roaming\\StardewValley\\Saves 存档目录，防止重装系统或打 MOD 损坏百小时农场存档。'
+        },
+        {
+          id: 'wukong-fix',
+          gameSlug: 'wukong',
+          cat: 'fixes',
+          date: '2026-12-03',
+          title: '《黑神话：悟空》着色器编译闪退 / Out of video memory 显存不足报错修复',
+          excerpt: '汇总 13/14 代处理器超频崩溃、DX12 兼容启动项配置与虚拟内存扩容完整排障步骤。'
+        },
+        {
+          id: 'rdr2-fix',
+          gameSlug: 'rdr2',
+          cat: 'fixes',
+          date: '2026-12-02',
+          title: '《荒野大镖客2》ERR_GFX_STATE 崩溃闪退与切换 Vulkan/DX12 黑屏修复方案',
+          excerpt: '清理本地 sga 着色器缓存文件并搭配迅雷游戏助手后台内存释放，彻底告别进城镇闪退。'
+        },
+        {
+          id: 'cyberpunk-fix',
+          gameSlug: 'cyberpunk',
+          cat: 'fixes',
+          date: '2026-12-01',
+          title: '《赛博朋克2077》往日之影更新后启动报错弹窗与旧版残留文件排障教程',
+          excerpt: '快速排查过时脚本冲突与显卡驱动设置异常，恢复夜之城高帧率稳定运行。'
+        },
+        {
+          id: 'wukong-spec',
+          gameSlug: 'wukong',
+          cat: 'specs',
+          date: '2026-12-03',
+          title: '《黑神话：悟空》下载解压需要预留多少硬盘空间？RTX 4060/3060 高帧率画面参数推荐',
+          excerpt: '详解安装包下载体积、固态硬盘安装空间预留要求及 DLSS 帧生成均衡画质调优清单。'
+        },
+        {
+          id: 'cyberpunk-spec',
+          gameSlug: 'cyberpunk',
+          cat: 'specs',
+          date: '2026-12-02',
+          title: '《赛博朋克2077》需要多大固态硬盘空间？光追超速模式硬件配置与帧率优化指南',
+          excerpt: '对比机械硬盘与 NVMe 固态加载差异，支持将安装包备份上云释放本地磁盘容量。'
+        },
+        {
+          id: 'dyson-spec',
+          gameSlug: 'dyson',
+          cat: 'specs',
+          date: '2026-12-01',
+          title: '《戴森球计划》大后期星系卡顿掉帧怎么办？CPU/内存配置要求与逻辑帧优化设置',
+          excerpt: '针对十万级太阳帆存档提供画面渲染减负参数与迅雷游戏助手后台进程内存清理方案。'
+        }
+      ];
+
+      /* ========================================================================
+         2. 视图状态与渲染引擎
+         ======================================================================== */
+      let state = {
+        view: 'home',         // home | games | guides | hub | article | sitemap
+        gameCat: 'all',       // all | arpg | strategy | shooter | sim | indie | adventure
+        gameLetter: 'ALL',
+        gamePage: 1,
+        guideCat: 'modifiers', // all | modifiers | saves | fixes | specs
+        guidePage: 1,
+        activeGameSlug: 'wukong',
+        activeArticleId: 'wukong-mod',
+        isMobile: false
+      };
+
+      const siteRoot = document.getElementById('xl-site-root');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileTrigger = document.getElementById('mobile-menu-trigger');
+      const pcQqFloat = document.getElementById('pc-qq-float');
+      const qqFloatBtn = document.getElementById('qq-float-btn');
+      const qqFloatCard = document.getElementById('qq-float-card');
+      const dropdownParent = document.getElementById('games-dropdown-parent');
+      const toast = document.getElementById('xl-toast');
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2200);
+      }
+
+      function getGameBySlug(slug) {
+        return GAMES_DATA.find((g) => g.slug === slug) || GAMES_DATA[0];
+      }
+
+      // 强制点击下拉菜单子项后立即收起悬浮框，移出鼠标后恢复正常悬停能力
+      function closeTopDropdown() {
+        dropdownParent.classList.add('dropdown-closed');
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+      }
+      dropdownParent.addEventListener('mouseleave', () => {
+        dropdownParent.classList.remove('dropdown-closed');
+      });
+
+      // 更新顶部导航冰青色激活条与左下角 Dock 高亮
+      function syncActiveNav() {
+        let topKey = 'home';
+        if (state.view === 'games' || state.view === 'hub') topKey = 'games';
+        else if (state.view === 'guides') {
+          topKey = (state.guideCat === 'saves' || state.guideCat === 'fixes') ? 'fixes' : 'modifiers';
+        } else if (state.view === 'article') {
+          const art = ARTICLES_DATA.find((a) => a.id === state.activeArticleId) || ARTICLES_DATA[0];
+          topKey = (art.cat === 'saves' || art.cat === 'fixes') ? 'fixes' : 'modifiers';
+        } else if (state.view === 'sitemap') {
+          topKey = '';
+        }
+
+        document.querySelectorAll('[data-top-key]').forEach((el) => {
+          if (el.dataset.topKey === topKey) el.setAttribute('aria-current', 'page');
+          else el.removeAttribute('aria-current');
+        });
+
+        // 同步顶部下拉菜单里当前选中的品类高亮
+        document.querySelectorAll('.xl-dropdown__link').forEach((el) => {
+          el.classList.toggle('is-active', state.view === 'games' && el.dataset.gameCat === state.gameCat);
+        });
+
+        // 同步左下角研发浮条高亮
+        document.querySelectorAll('[data-dock-key]').forEach((btn) => {
+          btn.classList.toggle('is-on', btn.dataset.dockKey === state.view);
+        });
+
+        // 关闭移动端抽屉
+        if (!state.isMobile) {
+          mobileDrawer.style.display = 'none';
+          mobileTrigger.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      function showViewSection(viewName) {
+        state.view = viewName;
+        const map = {
+          home: 'page-home',
+          games: 'page-games',
+          guides: 'page-guides',
+          hub: 'page-hub',
+          article: 'page-article',
+          sitemap: 'page-sitemap'
+        };
+        document.querySelectorAll('.xl-page-view').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== map[viewName]);
+        });
+        syncActiveNav();
+      }
+
+      /* ---------- 渲染 PAGE 2: 游戏库 (/games/) ---------- */
+      function renderGamesLibrary(cat, letter, page) {
+        if (cat) state.gameCat = cat;
+        if (letter) state.gameLetter = letter;
+        state.gamePage = page || 1;
+
+        const catMeta = GAME_CATEGORIES[state.gameCat] || GAME_CATEGORIES.all;
+        document.getElementById('games-page-h1').textContent =
+          state.gameLetter !== 'ALL' ? `${catMeta.h1}（首字母 ${state.gameLetter}）` : catMeta.h1;
+        document.getElementById('games-page-desc').textContent = catMeta.desc;
+
+        // 面包屑二级品类显示
+        const subSep = document.getElementById('games-crumb-sep');
+        const subTxt = document.getElementById('games-crumb-sub');
+        if (state.gameCat === 'all' && state.gameLetter === 'ALL') {
+          subSep.classList.add('hidden');
+          subTxt.classList.add('hidden');
+        } else {
+          subSep.classList.remove('hidden');
+          subTxt.classList.remove('hidden');
+          subTxt.textContent = state.gameLetter !== 'ALL' ? `${catMeta.name} · ${state.gameLetter}` : catMeta.name;
+        }
+
+        // 高亮对应品类芯片与首字母芯片
+        document.querySelectorAll('#games-cat-bar [data-game-cat]').forEach((chip) => {
+          chip.classList.toggle('is-active', chip.dataset.gameCat === state.gameCat);
+        });
+        document.querySelectorAll('#games-letter-bar [data-game-letter]').forEach((chip) => {
+          chip.classList.toggle('is-active', chip.dataset.gameLetter === state.gameLetter);
+        });
+
+        // 清空搜索兜底态
+        document.getElementById('prod-game-search').value = '';
+        document.getElementById('prod-empty-state').classList.add('hidden');
+        document.getElementById('prod-games-grid-wrap').classList.remove('hidden');
+        document.getElementById('reset-search-btn').classList.add('hidden');
+
+        // 过滤匹配品类的游戏卡片
+        let list = GAMES_DATA.filter((g) => {
+          const matchCat = state.gameCat === 'all' || g.cat === state.gameCat;
+          const matchLetter = state.gameLetter === 'ALL' || g.letter === state.gameLetter;
+          return matchCat && matchLetter;
+        });
+
+        const container = document.getElementById('games-cards-container');
+        if (list.length === 0) {
+          container.innerHTML = `<div class="xl-card" style="grid-column:1/-1;text-align:center;color:#8b92a6;">当前筛选组合暂无示例项，可点击「全部」查看该品类全部游戏。</div>`;
+        } else {
+          container.innerHTML = list.map((g) => {
+            const cName = (GAME_CATEGORIES[g.cat] || {}).name || '';
+            return `
+              <a href="/games/${g.slug}/" data-game-slug="${g.slug}" class="xl-card xl-card--hover">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="xl-pill xl-pill--cyan">免费修改器</span>
+                  <span style="font-size:12px;color:#7e8599;">${cName}</span>
+                </div>
+                <h2 style="font-size:17px;font-weight:700;color:#ffffff;">${g.name}</h2>
+                <p style="font-size:13px;color:#8b92a6;margin:6px 0 14px;">${g.summary}</p>
+                <span style="font-size:12px;color:#28c5dc;font-weight:600;">进入《${g.name}》专区 →</span>
+              </a>
+            `;
+          }).join('');
+        }
+
+        // 高亮分页按钮
+        document.querySelectorAll('#games-pagination [data-game-page]').forEach((p) => {
+          if (p.dataset.gamePage === String(state.gamePage)) p.setAttribute('aria-current', 'page');
+          else p.removeAttribute('aria-current');
+        });
+
+        showViewSection('games');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ---------- 渲染 PAGE 3: 指南分类列表 (/guides/<cat>/) ---------- */
+      function renderGuidesList(cat, page) {
+        if (cat) state.guideCat = cat;
+        state.guidePage = page || 1;
+
+        const meta = GUIDE_CATEGORIES[state.guideCat] || GUIDE_CATEGORIES.modifiers;
+
+        // 面包屑：若点“全部指南”则只显示到全部指南；点具体子分类则精准显示对应子分类名
+        const crumbSep = document.getElementById('guides-crumb-sep');
+        const crumbCur = document.getElementById('guides-crumb-cur');
+        if (state.guideCat === 'all') {
+          crumbSep.classList.add('hidden');
+          crumbCur.classList.add('hidden');
+        } else {
+          crumbSep.classList.remove('hidden');
+          crumbCur.classList.remove('hidden');
+          crumbCur.textContent = meta.name;
+        }
+
+        document.getElementById('guides-h1').textContent = meta.h1;
+        document.getElementById('guides-desc').textContent = meta.desc;
+
+        // 精准高亮当前点击的指南分类 Tab（5 个各自独立！）
+        document.querySelectorAll('#guides-tab-bar [data-guide-cat]').forEach((tab) => {
+          tab.classList.toggle('is-active', tab.dataset.guideCat === state.guideCat);
+        });
+
+        // 筛选对应分类下的文章
+        const filtered = ARTICLES_DATA.filter((a) => state.guideCat === 'all' || a.cat === state.guideCat);
+        const listBox = document.getElementById('guides-list-container');
+        listBox.innerHTML = filtered.map((art) => {
+          const game = getGameBySlug(art.gameSlug);
+          const catLabel = (GUIDE_CATEGORIES[art.cat] || {}).name || '';
+          return `
+            <article class="xl-card xl-card--hover" style="padding:18px 22px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <a href="/games/${game.slug}/" data-game-slug="${game.slug}" class="xl-pill xl-pill--cyan">${game.name}</a>
+                  <span class="xl-pill">${catLabel}</span>
+                  <h2 style="font-size:16px;font-weight:700;color:#ffffff;">
+                    <a href="/guides/${art.id}.html" data-article-id="${art.id}">${art.title}</a>
+                  </h2>
+                </div>
+                <time datetime="${art.date}" style="font-size:12px;color:#7e8599;font-family:monospace;">${art.date}</time>
+              </div>
+              <p style="color:#8b92a6;font-size:13px;margin-top:8px;">${art.excerpt}</p>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('#guides-pagination [data-guide-page]').forEach((p) => {
+          if (p.dataset.guidePage === String(state.guidePage)) p.setAttribute('aria-current', 'page');
+          else p.removeAttribute('aria-current');
+        });
+
+        showViewSection('guides');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ---------- 渲染 PAGE 4: 单款游戏专属枢纽主页 (/games/<slug>/) ---------- */
+      function renderGameHub(slug) {
+        const game = getGameBySlug(slug);
+        state.activeGameSlug = game.slug;
+        const catMeta = GAME_CATEGORIES[game.cat] || GAME_CATEGORIES.arpg;
+
+        const crumbCat = document.getElementById('hub-crumb-cat');
+        crumbCat.textContent = catMeta.name;
+        crumbCat.dataset.gameCat = game.cat;
+
+        document.getElementById('hub-crumb-name').textContent = `${game.name} 专区`;
+        document.getElementById('hub-cat-pill').textContent = catMeta.name;
+        document.getElementById('hub-platform-pill').textContent = game.platform;
+        document.getElementById('hub-h1').textContent = `《${game.name}》修改器、云存档位置与闪退排障专区`;
+        document.getElementById('hub-desc').textContent = `迅雷游戏助手已原生支持《${game.name}》免费单机修改器、退出游戏自动云存档多槽备份与常见闪退报错排障。`;
+        document.getElementById('hub-mods-text').textContent = game.mods;
+        document.getElementById('hub-save-path').textContent = game.savePath;
+        document.getElementById('hub-copy-path-btn').dataset.path = game.savePath;
+        document.getElementById('hub-guides-heading').textContent = `《${game.name}》全部实用指南`;
+
+        // 自动生成该游戏的 4 大核心维度指南入口（修改器 / 云存档路径 / 闪退排障 / 下载配置）
+        const hubGuides = [
+          { cat: 'modifiers', tag: '修改器指南', id: `${game.slug}-mod`, title: `《${game.name}》免费单机修改器开启教程与快捷键说明`, desc: `支持 ${game.mods} 等功能一键安全启用与补丁兼容说明。` },
+          { cat: 'saves', tag: '云存档与本地路径', id: `${game.slug}-save`, title: `《${game.name}》本地存档位置在哪？换电脑自动云存档继承方法`, desc: `默认路径 ${game.savePath} 快速定位与多槽位防坏档回档。` },
+          { cat: 'fixes', tag: '闪退报错排障', id: `${game.slug}-fix`, title: `《${game.name}》启动闪退、黑屏卡顿与显存报错排障方案`, desc: `汇总最新补丁常见崩溃原因、驱动兼容项与虚拟内存调优步骤。` },
+          { cat: 'specs', tag: '下载空间与配置', id: `${game.slug}-spec`, title: `《${game.name}》下载解压预留硬盘空间与高帧率画面配置推荐`, desc: `固态硬盘预留容量参考及主流显卡流畅帧率参数设置。` }
+        ];
+
+        document.getElementById('hub-guides-grid').innerHTML = hubGuides.map((hg) => `
+          <a href="/guides/${hg.id}.html" data-dynamic-article='${JSON.stringify({ gameSlug: game.slug, cat: hg.cat, title: hg.title })}' class="xl-card xl-card--hover">
+            <span style="font-size:12px;color:#28c5dc;font-weight:700;">${hg.tag}</span>
+            <h3 style="font-size:16px;font-weight:700;color:#ffffff;margin-top:6px;">${hg.title}</h3>
+            <p style="font-size:13px;color:#8b92a6;margin-top:6px;">${hg.desc}</p>
+          </a>
+        `).join('');
+
+        // 同类热门游戏推荐
+        const peers = GAMES_DATA.filter((g) => g.slug !== game.slug).slice(0, 4);
+        document.getElementById('hub-related-games').innerHTML = peers.map((p) => `
+          <a href="/games/${p.slug}/" data-game-slug="${p.slug}" class="xl-card xl-card--hover" style="padding:16px;">
+            <div style="font-weight:700;color:#ffffff;">${p.name}</div>
+            <div style="font-size:12px;color:#7e8599;margin-top:4px;">免费修改器 · 自动云存档</div>
+          </a>
+        `).join('');
+
+        showViewSection('hub');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ---------- 渲染 PAGE 5: 文章详情页 (/guides/*.html) ---------- */
+      function renderArticleDetail(articleObj) {
+        const game = getGameBySlug(articleObj.gameSlug);
+        const catMeta = GUIDE_CATEGORIES[articleObj.cat] || GUIDE_CATEGORIES.modifiers;
+        state.activeGameSlug = game.slug;
+
+        // 面包屑精准联动所属游戏专区与当前指南分类
+        const crumbGame = document.getElementById('art-crumb-game');
+        crumbGame.textContent = `《${game.name}》专区`;
+        crumbGame.dataset.gameSlug = game.slug;
+
+        const crumbCat = document.getElementById('art-crumb-cat');
+        crumbCat.textContent = catMeta.name;
+        crumbCat.dataset.guideCat = articleObj.cat;
+
+        document.getElementById('art-h1').textContent = articleObj.title;
+
+        const metaGame = document.getElementById('art-meta-game');
+        metaGame.textContent = game.name;
+        metaGame.dataset.gameSlug = game.slug;
+
+        const metaCat = document.getElementById('art-meta-cat');
+        metaCat.textContent = catMeta.name;
+        metaCat.dataset.guideCat = articleObj.cat;
+
+        document.getElementById('art-meta-date').textContent = articleObj.date || '2026-12-03';
+        document.getElementById('art-cta-title').textContent = `一键开启《${game.name}》免费修改器与自动云存档`;
+
+        const backHub = document.getElementById('art-back-hub');
+        backHub.textContent = `进入《${game.name}》专区主页 →`;
+        backHub.dataset.gameSlug = game.slug;
+
+        document.getElementById('art-side-game-name').textContent = game.name;
+        document.getElementById('art-side-hub-btn').dataset.gameSlug = game.slug;
+
+        // 根据文章所属分类（修改器 / 云存档与本地路径 / 闪退排障 / 下载配置）渲染完全对应的正文与语境锚文本！
+        const saveAnchorData = JSON.stringify({
+          gameSlug: game.slug,
+          cat: 'saves',
+          title: `《${game.name}》本地存档位置在哪？换电脑自动云存档继承方法`
+        });
+        const fixAnchorData = JSON.stringify({
+          gameSlug: game.slug,
+          cat: 'fixes',
+          title: `《${game.name}》启动闪退、黑屏卡顿与显存报错排障方案`
+        });
+        const modAnchorData = JSON.stringify({
+          gameSlug: game.slug,
+          cat: 'modifiers',
+          title: `《${game.name}》免费单机修改器开启教程与快捷键说明`
+        });
+
+        let sections = [];
+        if (articleObj.cat === 'saves') {
+          sections = [
+            {
+              id: 'sec-save-1',
+              h2: `一、《${game.name}》Windows 默认本地存档路径速查`,
+              p: `在 Windows 系统中，《${game.name}》的默认本地存档目录位于 <code>${game.savePath}</code>。手动查找隐藏的 AppData 或 Saved 目录较为繁琐，打开迅雷游戏助手后点击游戏右侧「打开本地存档目录」即可一键直达。`
+            },
+            {
+              id: 'sec-save-2',
+              h2: '二、如何开启退出游戏自动云存档与换机无缝续玩',
+              p: `在迅雷游戏助手内开启《${game.name}》「自动云存档守护」后，每次正常退出游戏都会自动将最新进度加密同步至云端，并提供多槽位历史备份锁定。如果你同时准备测试单机数值调整，可搭配阅读 <a href="/guides/${game.slug}-mod.html" data-dynamic-article='${modAnchorData}' class="xl-inline-anchor">《${game.name}》免费单机修改器开启教程</a> 安心体验。`
+            },
+            {
+              id: 'sec-save-3',
+              h2: '三、遇到 Steam 云存档冲突或坏档如何回退历史进度',
+              p: `若因断电闪退导致本地存档损坏，可在助手「云存档历史槽位」中选择前一次时间戳备份一键覆盖恢复；若伴随启动黑屏报错，请同步查阅 <a href="/guides/${game.slug}-fix.html" data-dynamic-article='${fixAnchorData}' class="xl-inline-anchor">《${game.name}》启动闪退与报错排障方案</a>。`
+            }
+          ];
+        } else if (articleObj.cat === 'fixes') {
+          sections = [
+            {
+              id: 'sec-fix-1',
+              h2: `一、《${game.name}》启动闪退与显存报错常见原因定位`,
+              p: `当启动《${game.name}》出现着色器编译崩溃、Out of video memory 弹窗或无提示闪退时，通常与显卡驱动缓存异常、虚拟内存不足或版本更新后旧 MOD 冲突有关。建议排障前先按照 <a href="/guides/${game.slug}-save.html" data-dynamic-article='${saveAnchorData}' class="xl-inline-anchor">《${game.name}》本地存档位置与自动云备份教程</a> 备份好当前存档。`
+            },
+            {
+              id: 'sec-fix-2',
+              h2: '二、验证游戏完整性、DX12 兼容参数与后台内存清理',
+              p: `在 Steam 属性中验证游戏文件完整性后，打开迅雷游戏助手开启「游戏运行后台内存释放」，可自动清理冗余驻留进程，显著降低高负载场景闪退概率。`
+            },
+            {
+              id: 'sec-fix-3',
+              h2: '三、排障后仍无法解决？进官方交流群快速互助',
+              p: `若完成上述设置后依然遇到特定硬件报错，可直接点击下方官方交流群按钮反馈报错截图，获取针对性修复配置。`
+            }
+          ];
+        } else if (articleObj.cat === 'specs') {
+          sections = [
+            {
+              id: 'sec-spec-1',
+              h2: `一、《${game.name}》下载体积与固态硬盘解压预留空间说明`,
+              p: `安装《${game.name}》建议优先选择 NVMe 固态硬盘以缩短地图与贴图加载耗时，并在下载前预留充足的解压缓冲空间。通关后若暂不常玩，可使用迅雷游戏助手将安装包与本地存档一并备份上云（存档目录详见 <a href="/guides/${game.slug}-save.html" data-dynamic-article='${saveAnchorData}' class="xl-inline-anchor">《${game.name}》本地存档路径查询教程</a>）。`
+            },
+            {
+              id: 'sec-spec-2',
+              h2: '二、主流显卡高帧率稳定畅玩画面参数设置建议',
+              p: `建议优先开启 DLSS / FSR 均衡档位，将阴影质量与体积雾调至高或中档即可在几乎不损失观感的前提下大幅提升平均帧率；若遇到高画质崩溃可参考 <a href="/guides/${game.slug}-fix.html" data-dynamic-article='${fixAnchorData}' class="xl-inline-anchor">《${game.name}》显存报错与闪退排障方案</a>。`
+            }
+          ];
+        } else {
+          sections = [
+            {
+              id: 'sec-mod-1',
+              h2: `一、开启《${game.name}》修改器前建议先开启云存档保护`,
+              p: `打开迅雷游戏助手客户端后，程序会自动识别本地已安装的《${game.name}》。建议首次启用数值修改前，先参照 <a href="/guides/${game.slug}-save.html" data-dynamic-article='${saveAnchorData}' class="xl-inline-anchor">《${game.name}》本地存档位置与自动云备份教程</a> 开启多槽位自动云备份，随时可一键回退原版进度。`
+            },
+            {
+              id: 'sec-mod-2',
+              h2: `二、《${game.name}》支持修改项与快捷键操作步骤`,
+              p: `当前已适配 <strong>${game.mods}</strong> 等核心单机辅助能力。在助手内选中《${game.name}》点击「一键启用修改器」，进入单机游戏存档加载完毕后即可通过快捷键或面板开关实时生效。`
+            },
+            {
+              id: 'sec-mod-3',
+              h2: '三、游戏补丁更新后快捷键无响应或闪退怎么排查',
+              p: `若游戏刚推送热修更新导致部分功能暂未生效，或启动时伴随报错弹窗，可查阅 <a href="/guides/${game.slug}-fix.html" data-dynamic-article='${fixAnchorData}' class="xl-inline-anchor">《${game.name}》启动闪退与报错排障方案</a>，或通过下方官方 QQ 群提交版本催更。`
+            }
+          ];
+        }
+
+        document.getElementById('art-prose-body').innerHTML = sections.map((s) => `
+          <h2 id="${s.id}">${s.h2}</h2>
+          <p>${s.p}</p>
+        `).join('');
+
+        document.getElementById('art-toc-list').innerHTML = sections.map((s) => `
+          <li><a href="#${s.id}">${s.h2}</a></li>
+        `).join('');
+
+        // 文末同款游戏相关指南（4 篇不同维度串联）
+        const relatedGuides = [
+          { cat: 'saves', title: `《${game.name}》本地存档位置在哪与换机云同步教程` },
+          { cat: 'fixes', title: `《${game.name}》启动闪退、黑屏与显存不足解决方案` },
+          { cat: 'specs', title: `《${game.name}》下载解压预留硬盘空间与高帧率画面设置` },
+          { cat: 'modifiers', title: `《${game.name}》免费修改器支持功能与不生效排查指南` }
+        ];
+        document.getElementById('art-related-guides').innerHTML = relatedGuides.map((rg) => `
+          <li>
+            <a href="/guides/${game.slug}-${rg.cat}.html" data-dynamic-article='${JSON.stringify({ gameSlug: game.slug, cat: rg.cat, title: rg.title })}' style="display:block;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:#d6dced;">
+              ${rg.title}
+            </a>
+          </li>
+        `).join('');
+
+        // 文末同类热门游戏卡片
+        const peerGames = GAMES_DATA.filter((g) => g.slug !== game.slug).slice(0, 4);
+        document.getElementById('art-related-games').innerHTML = peerGames.map((pg) => `
+          <a href="/games/${pg.slug}/" data-game-slug="${pg.slug}" style="padding:14px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);display:block;">
+            <div style="font-weight:700;color:#ffffff;">${pg.name}</div>
+            <div style="font-size:12px;color:#7e8599;margin-top:4px;">免费修改器 · 云存档</div>
+          </a>
+        `).join('');
+
+        showViewSection('article');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ========================================================================
+         3. 全局事件委托：让页面上每一个文字链接/品类/Tab/页码点击都精准落位！
+         ======================================================================== */
+      document.addEventListener('click', (e) => {
+        // A. 点击游戏库品类（含顶部下拉菜单 6 大品类 + 游戏库页内 7 个品类按钮 + 面包屑品类）
+        const gameCatEl = e.target.closest('[data-game-cat]');
+        if (gameCatEl) {
+          e.preventDefault();
+          closeTopDropdown();
+          const cat = gameCatEl.dataset.gameCat;
+          renderGamesLibrary(cat, 'ALL', 1);
+          if (cat !== 'all') {
+            showToast(`已进入游戏库 · ${(GAME_CATEGORIES[cat] || {}).name}`);
+          }
+          return;
+        }
+
+        // B. 点击游戏库首字母检索
+        const letterEl = e.target.closest('[data-game-letter]');
+        if (letterEl) {
+          e.preventDefault();
+          renderGamesLibrary(state.gameCat, letterEl.dataset.gameLetter, 1);
+          return;
+        }
+
+        // C. 点击游戏库分页码
+        const gamePageEl = e.target.closest('[data-game-page]');
+        if (gamePageEl) {
+          e.preventDefault();
+          const raw = gamePageEl.dataset.gamePage;
+          const nextP = raw === 'next' ? Math.min(4, state.gamePage + 1) : Number(raw);
+          renderGamesLibrary(state.gameCat, state.gameLetter, nextP);
+          showToast(`已切换至游戏库第 ${nextP} 页`);
+          return;
+        }
+
+        // D. 点击指南分类（全部指南 / 修改器指南 / 云存档与本地路径 / 闪退报错排障 / 下载空间与配置）
+        const guideCatEl = e.target.closest('[data-guide-cat]');
+        if (guideCatEl) {
+          e.preventDefault();
+          const gCat = guideCatEl.dataset.guideCat;
+          renderGuidesList(gCat, 1);
+          showToast(`已进入 · ${(GUIDE_CATEGORIES[gCat] || {}).name}`);
+          return;
+        }
+
+        // E. 点击指南分页码
+        const guidePageEl = e.target.closest('[data-guide-page]');
+        if (guidePageEl) {
+          e.preventDefault();
+          const raw = guidePageEl.dataset.guidePage;
+          const nextP = raw === 'next' ? Math.min(3, state.guidePage + 1) : Number(raw);
+          renderGuidesList(state.guideCat, nextP);
+          showToast(`已切换至${(GUIDE_CATEGORIES[state.guideCat] || {}).name}第 ${nextP} 页`);
+          return;
+        }
+
+        // F. 点击任意单款游戏专区链接
+        const gameSlugEl = e.target.closest('[data-game-slug]');
+        if (gameSlugEl) {
+          e.preventDefault();
+          renderGameHub(gameSlugEl.dataset.gameSlug);
+          return;
+        }
+
+        // G. 点击预设文章 ID
+        const artIdEl = e.target.closest('[data-article-id]');
+        if (artIdEl) {
+          e.preventDefault();
+          const id = artIdEl.dataset.articleId;
+          state.activeArticleId = id;
+          const found = ARTICLES_DATA.find((a) => a.id === id) || ARTICLES_DATA[0];
+          renderArticleDetail(found);
+          return;
+        }
+
+        // H. 点击动态关联文章
+        const dynArtEl = e.target.closest('[data-dynamic-article]');
+        if (dynArtEl) {
+          e.preventDefault();
+          try {
+            const payload = JSON.parse(dynArtEl.dataset.dynamicArticle);
+            renderArticleDetail(payload);
+          } catch (_) {}
+          return;
+        }
+
+        // I. 点击首页 / 功能特性 / 全站索引地图
+        const navActEl = e.target.closest('[data-nav-action]');
+        if (navActEl) {
+          e.preventDefault();
+          const act = navActEl.dataset.navAction;
+          if (act === 'home') {
+            showViewSection('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (act === 'features') {
+            showViewSection('home');
+            const feat = document.getElementById('features');
+            if (feat) feat.scrollIntoView({ behavior: 'smooth' });
+          } else if (act === 'sitemap') {
+            showViewSection('sitemap');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        // J. 下载按钮 / 复制群号 / 复制路径 / 协议提示
+        if (e.target.closest('.trigger-download')) {
+          e.preventDefault();
+          showToast('已触发客户端安装包高速下载');
+          return;
+        }
+
+        const copyQq = e.target.closest('.copy-qq-action');
+        if (copyQq) {
+          const qq = copyQq.dataset.qq || '1029672582';
+          if (navigator.clipboard) navigator.clipboard.writeText(qq).catch(() => {});
+          showToast('已复制官方交流群号：' + qq);
+          return;
+        }
+
+        const copyPath = e.target.closest('.copy-path-btn');
+        if (copyPath) {
+          const p = copyPath.dataset.path;
+          if (navigator.clipboard) navigator.clipboard.writeText(p).catch(() => {});
+          showToast('已复制默认本地存档路径');
+          return;
+        }
+
+        const legalEl = e.target.closest('.legal-link');
+        if (legalEl) {
+          e.preventDefault();
+          showToast(`生产环境保留官网原有「${legalEl.dataset.legal}」独立协议页链接`);
+        }
+      });
+
+      // 移动端菜单开关
+      mobileTrigger.addEventListener('click', () => {
+        const open = mobileDrawer.style.display === 'block';
+        mobileDrawer.style.display = open ? 'none' : 'block';
+        mobileTrigger.setAttribute('aria-expanded', String(!open));
+      });
+
+      // PC 右下角官方 Q 群悬浮胶囊
+      qqFloatBtn.addEventListener('click', () => {
+        const hidden = qqFloatCard.classList.toggle('hidden');
+        qqFloatBtn.setAttribute('aria-expanded', String(!hidden));
+      });
+      document.getElementById('qq-card-close').addEventListener('click', () => {
+        qqFloatCard.classList.add('hidden');
+        qqFloatBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      // PC / 手机端视口切换
+      const vpToggle = document.getElementById('dock-vp-toggle');
+      vpToggle.addEventListener('click', () => {
+        state.isMobile = !state.isMobile;
+        siteRoot.classList.toggle('is-mobile-preview', state.isMobile);
+        pcQqFloat.classList.toggle('hidden', state.isMobile);
+        vpToggle.textContent = state.isMobile ? '💻 切回 PC 端' : '📱 切手机端';
+        vpToggle.classList.toggle('is-on', state.isMobile);
+        if (state.isMobile) {
+          mobileDrawer.style.display = 'block';
+          mobileTrigger.setAttribute('aria-expanded', 'true');
+          showToast('手机端预览：展开菜单底部含官方 Q 群，已隐藏右下角悬浮球');
+        } else {
+          mobileDrawer.style.display = 'none';
+          mobileTrigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // 游戏库搜索框实时筛选与空状态 Q 群兜底
+      const searchInput = document.getElementById('prod-game-search');
+      const emptyState = document.getElementById('prod-empty-state');
+      const gridWrap = document.getElementById('prod-games-grid-wrap');
+      const emptyKw = document.getElementById('prod-empty-kw');
+      const resetBtn = document.getElementById('reset-search-btn');
+
+      document.getElementById('demo-empty-btn').addEventListener('click', () => {
+        searchInput.value = '血源诅咒 PC';
+        emptyKw.textContent = '血源诅咒 PC';
+        emptyState.classList.remove('hidden');
+        gridWrap.classList.add('hidden');
+        resetBtn.classList.remove('hidden');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        renderGamesLibrary(state.gameCat, state.gameLetter, 1);
+      });
+
+      searchInput.addEventListener('input', () => {
+        const val = searchInput.value.trim();
+        if (!val) {
+          renderGamesLibrary(state.gameCat, state.gameLetter, 1);
+          return;
+        }
+        const matched = GAMES_DATA.filter((g) => g.name.toLowerCase().includes(val.toLowerCase()));
+        resetBtn.classList.remove('hidden');
+        if (matched.length === 0) {
+          emptyKw.textContent = val;
+          emptyState.classList.remove('hidden');
+          gridWrap.classList.add('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          gridWrap.classList.remove('hidden');
+          document.getElementById('games-cards-container').innerHTML = matched.map((g) => `
+            <a href="/games/${g.slug}/" data-game-slug="${g.slug}" class="xl-card xl-card--hover">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="xl-pill xl-pill--cyan">免费修改器</span>
+                <span style="font-size:12px;color:#7e8599;">${(GAME_CATEGORIES[g.cat] || {}).name}</span>
+              </div>
+              <h2 style="font-size:17px;font-weight:700;color:#ffffff;">${g.name}</h2>
+              <p style="font-size:13px;color:#8b92a6;margin:6px 0 14px;">${g.summary}</p>
+              <span style="font-size:12px;color:#28c5dc;font-weight:600;">进入《${g.name}》专区 →</span>
+            </a>
+          `).join('');
+        }
+      });
+
+      // 查看当前页纯净 HTML 源码弹窗
+      const sourceModal = document.getElementById('source-modal');
+      const sourceBox = document.getElementById('source-code-box');
+      const sourceTitle = document.getElementById('source-modal-title');
+
+      document.getElementById('dock-view-source').addEventListener('click', () => {
+        const map = {
+          home: 'page-home',
+          games: 'page-games',
+          guides: 'page-guides',
+          hub: 'page-hub',
+          article: 'page-article',
+          sitemap: 'page-sitemap'
+        };
+        const headerHtml = document.querySelector('.xl-header').outerHTML;
+        const mainHtml = document.getElementById(map[state.view] || 'page-home').outerHTML.replace(' hidden', '');
+        const footerHtml = document.querySelector('.xl-footer').outerHTML;
+        sourceTitle.textContent = '当前页面上线 HTML 结构源码';
+        sourceBox.textContent = '<!-- 顶部直出导航 Header -->\n' + headerHtml + '\n\n<!-- 当前页主体 Main -->\n' + mainHtml + '\n\n<!-- 底部三列直链 Footer -->\n' + footerHtml;
+        sourceModal.showModal();
+      });
+
+      document.getElementById('copy-source-btn').addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(sourceBox.textContent).catch(() => {});
+        showToast('当前页 HTML 源码已复制到剪贴板');
+      });
+
+      // 初始化预渲染游戏库与指南列表默认态，确保随时查看源码或切换立即可用
+      renderGamesLibrary('all', 'ALL', 1);
+      renderGuidesList('modifiers', 1);
+      showViewSection('home');
+    })();
+  </script>
+</body>
+</html>
